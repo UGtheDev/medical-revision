@@ -74,19 +74,49 @@ input[type=checkbox]{accent-color:var(--teal);width:1.1rem;height:1.1rem;flex-sh
 .filters>*{flex:1 1 9rem}
 .filters input{flex:1 0 100%;width:100%}
 details p{margin-top:.7rem}
-.scroller{overflow:auto;max-height:65vh}
-table{border-spacing:.25rem;width:100%;text-align:center;font-size:.84rem}
-th{position:sticky;top:0;background:var(--card);padding:.35rem;white-space:nowrap;z-index:1}
-th:first-child,td:first-child{position:sticky;left:0;background:var(--card);text-align:left;max-width:13rem}
-th:first-child{z-index:2}
-td:first-child button{text-align:left;font-size:.84rem}
-td:not(:first-child){border-radius:.4rem;background:var(--bg);color:var(--muted)}
-td.hit{background:var(--pale)}td.hit button{display:block;width:100%;color:var(--teal);background:transparent;border-color:transparent}
+.recall{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.8rem}
+.summaryLink{display:block;margin-bottom:.5rem;text-decoration:none;color:var(--ink)}
+.summaryLink b{color:var(--teal);text-decoration:underline;margin-right:.5rem}
+.legend{font-size:.84rem;margin:1rem 0;gap:.95rem}
+.legend b,.paperLink:not(.summaryLink):is(.SEQ,.SAQ,.MEQ,.Unclear){display:inline-block;border-radius:.4rem;font-weight:720;font-size:.79rem;padding:.4rem .5rem;text-decoration:none}
+.paperLink:hover,.paperLink:hover b{text-decoration:underline!important}
+.SEQ{background:#c8efdd;color:#134d40}
+.SAQ{background:#dceafe;color:#1d4877}
+.MEQ{background:#f0e0ff;color:#56288b}
+.Unclear,.extra{background:#ffedc9;color:#704507}
+.scroller{overflow:auto;max-height:68vh;overscroll-behavior:contain;border:1px solid var(--line);border-radius:.8rem}
+table{border-spacing:0;width:100%;text-align:center;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:.65rem .38rem;min-width:5.1rem}
+th{background:var(--card)}
+thead th{position:sticky;top:0;z-index:2;background:var(--pale)}
+th:first-child{position:sticky;left:0;text-align:left;min-width:clamp(17rem,31vw,23rem);padding-left:1rem;border-right:1px solid var(--line);z-index:1}
+thead th:first-child{z-index:3}
+tbody th button.link{padding:0;text-align:left;font-size:.94rem}
+tbody th small{display:block;margin-top:.15rem;color:var(--muted);font-size:.76rem;font-weight:450}
+td.empty{color:var(--muted)}
+td.match a+a{margin-top:.3rem}
+tbody tr:hover td{background:var(--bg)}
+#topic{scroll-margin-top:1rem}
+#topic:empty{display:none}
+@media(max-width:650px){
+ .scroller{max-height:68vh}
+ table,tbody{display:block}
+ thead{display:none}
+ tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,4.6rem),1fr));padding:.72rem;gap:.4rem;border-bottom:1px solid var(--line)}
+ tbody tr:last-child{border:0}
+ tbody th:first-child{position:static;grid-column:1/-1;border:0;width:auto;min-width:0;padding:0 0 .3rem}
+ tbody td.empty{display:none}
+ tbody td.match{display:flex;flex-direction:column;align-items:stretch;min-width:0;border:0;padding:0}
+ td.match:before{content:attr(data-year);font-size:.78rem;color:var(--muted);margin-bottom:.2rem}
+ .legend span{display:flex;gap:.45rem;align-items:center}
+ .legend{gap:.5rem}
+ #matrix p.muted{font-size:.85rem}
+}
 #timer{font:700 1.5rem monospace}
 .clockbar{position:sticky;top:0;z-index:2;background:var(--card);padding:.7rem;border:1px solid var(--line);border-radius:.75rem}
 [hidden]{display:none!important}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.art{opacity:.38}nav{gap:.4rem 1rem}nav button{font-size:.82rem;padding:.25rem 0 .55rem}}
-@media(max-width:600px){.wrap,main,footer{width:94%}main{padding:1rem 0}.item{gap:.6rem;flex-wrap:wrap}.item .grow{flex:1 1 42%}.item .num{display:none}.item .buttons{width:100%}.art{opacity:.2}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}nav button{font-size:.8rem}th:first-child,td:first-child{max-width:7.5rem;min-width:6rem}.brand{font-size:1rem}.toolbar button{padding:.38rem .5rem}textarea,input,select{font-size:1rem}.tag{font-size:.7rem}.card{padding:.95rem}.clockbar{gap:.3rem}.clockbar button{padding:.5rem .72rem}}
+@media(max-width:600px){.wrap,main,footer{width:94%}main{padding:1rem 0}.item{gap:.6rem;flex-wrap:wrap}.item .grow{flex:1 1 42%}.item .num{display:none}.item .buttons{width:100%}.art{opacity:.2}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}nav button{font-size:.8rem}.brand{font-size:1rem}.toolbar button{padding:.38rem .5rem}textarea,input,select{font-size:1rem}.tag{font-size:.7rem}.card{padding:.95rem}.clockbar{gap:.3rem}.clockbar button{padding:.5rem .72rem}}
 </style>
 </head>
 <body>
@@ -214,7 +244,85 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2010/11": [
+     [
+      "SEQ",
+      [
+       11
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SAQ",
+      [
+       9,
+       10
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       6
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SAQ",
+      [
+       12,
+       13
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SEQ",
+      [
+       7,
+       8
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SEQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SEQ",
+      [
+       3,
+       4
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       9
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "M1",
@@ -307,7 +415,60 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2008/09": [
+     [
+      "MEQ",
+      [
+       8,
+       9
+      ]
+     ]
+    ],
+    "2009/10": [
+     [
+      "MEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SEQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SEQ",
+      [
+       2,
+       3
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       10,
+       11
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "D1",
@@ -352,11 +513,15 @@ const DATA={
      "ask": "Explain how each drug relieves bronchospasm.",
      "points": [
       "Salbutamol is a selective **β₂-adrenoceptor agonist**.",
-      "It relaxes **bronchial smooth muscle**, dilating the airways.",
+      "Activation of **adenylyl cyclase** converts ATP to cAMP. Increased cAMP relaxes bronchial smooth muscle, producing **bronchodilation**.",
       "Ipratropium is a short-acting **muscarinic antagonist** that blocks M₃ receptors among others.",
       "It opposes **acetylcholine-induced bronchoconstriction**, reducing airway smooth muscle tone."
      ],
      "refs": [
+      {
+       "label": "Pharmacodynamics I · p. 17",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=17"
+      },
       {
        "label": "Adrenergic Agonist pdf · p. 27",
        "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=27"
@@ -408,7 +573,26 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2022/23": [
+     [
+      "SEQ",
+      [
+       3
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       9,
+       10
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "P2",
@@ -502,14 +686,96 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2010/11": [
+     [
+      "SEQ",
+      [
+       11
+      ]
+     ]
+    ],
+    "2014/15": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       5
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SEQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SEQ",
+      [
+       3
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       5
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "T2",
    "title": "The single white stripe",
    "tier": 1,
    "sio": "LU3 · p. 18 · Medical Entomology lecture 1, 3, 5–6 and practical 2–4. Identify the vector and relate control to its habits.",
-   "why": "The two latest recalls both mention a single white stripe. The arbovirus lecture supplies the disease examples. The dedicated entomology deck is missing, so use the labelled supplements for identification, habits and control.",
+   "why": "The two latest available papers describe one white stripe. Use the adult photograph on p. 68 to identify the mosquito. The tyre clue alone could mislead you. Page 66 pairs old tyres with Aedes aegypti and natural containers with Aedes albopictus.",
    "stem": "A mosquito survey finds larvae in water held by discarded tyres. The black adults have banded legs and a single white longitudinal stripe along the dorsal thorax.",
    "history": {
     "2015/16": "Dengue, larval habitat and control.",
@@ -528,33 +794,25 @@ const DATA={
      ],
      "refs": [
       {
-       "label": "Guidebook · scope only · p. 18",
-       "url": "MDP10906/Student%20guidebook.pdf#page=18"
+       "label": "Medical Entomology I and II · p. 68",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=68"
       },
       {
-       "label": "Supplement · UWI · adult markings, p. 1",
-       "url": "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/images/Aedes%20albopictus%20-%20Asian%20Tiger%20Mosquito.pdf#page=1"
+       "label": "Medical Entomology I and II · p. 66",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=66"
       }
      ]
     },
     {
-     "ask": "Describe the usual biting period and an immature habitat.",
+     "ask": "Give the two peak biting periods and a preferred larval habitat for this species in the lecture.",
      "points": [
-      "Predominantly **day-biting**, often with morning and late afternoon peaks.",
-      "Larvae develop in **water-filled containers**, including discarded tyres."
+      "**Early morning and dusk** are the two periods highlighted for Aedes.",
+      "**Water in leaf axils or tree holes**. The lecture associates A. albopictus with rural natural containers and A. aegypti with urban artificial containers such as tyres."
      ],
      "refs": [
       {
-       "label": "Guidebook · scope only · p. 18",
-       "url": "MDP10906/Student%20guidebook.pdf#page=18"
-      },
-      {
-       "label": "Supplement · ECDC · tiger mosquito",
-       "url": "https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-albopictus"
-      },
-      {
-       "label": "Supplement · CDC · breeding sites",
-       "url": "https://www.cdc.gov/dengue/transmission/"
+       "label": "Medical Entomology I and II · p. 66",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=66"
       }
      ]
     },
@@ -567,6 +825,10 @@ const DATA={
       "All three have **positive-sense single-stranded RNA** genomes."
      ],
      "refs": [
+      {
+       "label": "Medical Entomology I and II · p. 64",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=64"
+      },
       {
        "label": "Emerging Infectious Diseases - TCS 04.12.2026 · p. 25",
        "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Emerging%20Infectious%20Diseases%20-%20TCS%2004.12.2026.pdf#page=25"
@@ -584,25 +846,67 @@ const DATA={
     {
      "ask": "Give one measure against immature stages and one to reduce bites from adults.",
      "points": [
-      "**Empty and scrub** water-holding containers weekly to remove eggs and aquatic stages.",
-      "Use **mosquito repellent** on exposed skin during daytime activity to reduce bites."
+      "Use **source reduction**. Drain or remove water-holding containers to eliminate larval habitats.",
+      "Use **mechanical protection** such as window screens or clothing covering exposed skin to reduce contact with adults."
      ],
      "refs": [
       {
-       "label": "Guidebook · scope only · p. 18",
-       "url": "MDP10906/Student%20guidebook.pdf#page=18"
+       "label": "Medical Entomology I and II · p. 94",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=94"
       },
       {
-       "label": "Supplement · ECDC · tiger mosquito",
-       "url": "https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-albopictus"
+       "label": "Medical Entomology I and II · p. 95",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=95"
       },
       {
-       "label": "Supplement · CDC · mosquito control",
-       "url": "https://www.cdc.gov/mosquitoes/during-an-outbreak/index.html"
+       "label": "Medical Entomology I and II · p. 97",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=97"
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2015/16": [
+     [
+      "SAQ",
+      [
+       10
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       7
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SAQ",
+      [
+       12
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       10
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "P1",
@@ -696,7 +1000,89 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2008/09": [
+     [
+      "MEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2009/10": [
+     [
+      "SEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2010/11": [
+     [
+      "SEQ",
+      [
+       11
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SAQ",
+      [
+       3
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SAQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SAQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SAQ",
+      [
+       8
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "D2",
@@ -713,7 +1099,9 @@ const DATA={
     "2020/21": "Calculate concentration from dose, F and Vd.",
     "2021/22": "Metoprolol half-life of four hours and time for a 75% fall.",
     "2022/23": "Time to steady state and Vd from an IV dose and concentration.",
-    "2023/24": "Loading dose from Vd of 20 L and target concentration of 2 mg/L."
+    "2023/24": "Loading dose from Vd of 20 L and target concentration of 2 mg/L.",
+    "2014/15": "Define plasma half-life alongside a separate absorption calculation.",
+    "2018/19": "Define plasma half-life and bioavailability."
    },
    "parts": [
     {
@@ -782,7 +1170,82 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2015/16": [
+     [
+      "SAQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       5
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SEQ",
+      [
+       10,
+       11
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SEQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SEQ",
+      [
+       2
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SAQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       4
+      ]
+     ]
+    ],
+    "2014/15": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "M2",
@@ -853,15 +1316,42 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2022/23": [
+     [
+      "SEQ",
+      [
+       2
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SAQ",
+      [
+       8,
+       9
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "D4",
    "title": "Binding and response curves",
    "subject": "Pharmacology",
    "tier": 1,
-   "sio": "Guide pp. 20–21, 24 · Pharmacodynamics I 6–7, II 2–3, 5 and adverse effects 7. Interpret Kd, EC₅₀, potency, efficacy and ED₅₀.",
-   "why": "The recurring task is to read the correct halfway point. Check the vertical axis first. The guide lists the objectives, but the pharmacodynamics slides were unavailable. Linked external readings support the answers.",
+   "sio": "Guide pp. 20–21 · Pharmacodynamics I 6–7, II 2–3, 5. Interpret Kd, EC₅₀, ED₅₀, potency, efficacy and competitive antagonism.",
+   "why": "Read the vertical axis first. The binding graph on Pharmacodynamics II p. 4 asks how many receptors are occupied. The response graph asks how much effect is produced. The 2025/26 graph prompt makes this distinction worth rehearsing.",
    "stem": "In the same tissue, agonists A and B both reach 100 units of response from a zero baseline. A produces 50 units at 2 nM and B at 10 nM. In a separate equilibrium binding assay, A occupies half of a single class of independent receptors at a free concentration of 8 nM.",
    "history": {
     "2008/09": "Compare two drugs when the more potent drug has a smaller maximal response.",
@@ -884,20 +1374,12 @@ const DATA={
      ],
      "refs": [
       {
-       "label": "Guidebook · scope only · p. 20",
-       "url": "MDP10906/Student%20guidebook.pdf#page=20"
+       "label": "Pharmacodynamics I · p. 40",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=40"
       },
       {
-       "label": "Supplement · receptor occupancy and response",
-       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3116118/"
-      },
-      {
-       "label": "eLEAP · Pharmacodynamic I (login, PPTX)",
-       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404061"
-      },
-      {
-       "label": "eLEAP · Pharmacodynamic II (login, PPTX)",
-       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404062"
+       "label": "Pharmacodynamics II · p. 4",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=4"
       }
      ]
     },
@@ -911,20 +1393,16 @@ const DATA={
      ],
      "refs": [
       {
-       "label": "Guidebook · scope only · p. 20",
-       "url": "MDP10906/Student%20guidebook.pdf#page=20"
+       "label": "Pharmacodynamics I · p. 57",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=57"
       },
       {
-       "label": "Supplement · receptor theory, Fig. 4",
-       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941088/"
+       "label": "Pharmacodynamics II · p. 8",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=8"
       },
       {
-       "label": "eLEAP · Pharmacodynamic I (login, PPTX)",
-       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404061"
-      },
-      {
-       "label": "eLEAP · Pharmacodynamic II (login, PPTX)",
-       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404062"
+       "label": "Pharmacodynamics II · p. 10",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=10"
       }
      ]
     },
@@ -937,48 +1415,120 @@ const DATA={
      ],
      "refs": [
       {
-       "label": "Guidebook · scope only · p. 21",
-       "url": "MDP10906/Student%20guidebook.pdf#page=21"
+       "label": "Pharmacodynamics II · p. 37",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=37"
       },
       {
-       "label": "Supplement · competitive antagonism",
-       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1884329/"
-      },
-      {
-       "label": "eLEAP · Pharmacodynamic I (login, PPTX)",
-       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404061"
-      },
-      {
-       "label": "eLEAP · Pharmacodynamic II (login, PPTX)",
-       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404062"
+       "label": "Pharmacodynamics II · p. 38",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=38"
       }
      ]
     },
     {
-     "ask": "In a separate quantal population study, define the median effective dose, ED₅₀.",
+     "ask": "If the horizontal axis instead shows dose, define ED₅₀ for this graded response.",
      "points": [
-      "It is the **dose** at which **50% of individuals** show the specified effect. Here the percentage counts responders."
+      "The **dose giving 50% of the maximal response** in this system. The 50% describes the magnitude of the effect."
      ],
      "refs": [
       {
-       "label": "Guidebook · scope only · p. 24",
-       "url": "MDP10906/Student%20guidebook.pdf#page=24"
+       "label": "Pharmacodynamics I · p. 48",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=48"
       },
       {
-       "label": "Supplement · median effective dose",
-       "url": "https://www.ncbi.nlm.nih.gov/books/NBK538269/"
+       "label": "Pharmacodynamics II · p. 4",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=4"
       },
       {
-       "label": "eLEAP · Pharmacodynamic I (login, PPTX)",
-       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404061"
-      },
-      {
-       "label": "eLEAP · Pharmacodynamic II (login, PPTX)",
-       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404062"
+       "label": "Pharmacodynamics II · p. 8",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=8"
       }
-     ]
+     ],
+     "revision": "This part previously asked about a quantal population. The new prompt uses the graded curve on lecture p. 48. Review your earlier answer against that change."
     }
-   ]
+   ],
+   "sources": {
+    "2008/09": [
+     [
+      "MEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2009/10": [
+     [
+      "Unclear",
+      [
+       5
+      ]
+     ]
+    ],
+    "2014/15": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2017/18": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       7
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SEQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SEQ",
+      [
+       2
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SAQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       4
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       9,
+       10
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "D3",
@@ -1047,7 +1597,50 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2015/16": [
+     [
+      "SAQ",
+      [
+       8,
+       10
+      ]
+     ]
+    ],
+    "2017/18": [
+     [
+      "SAQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SEQ",
+      [
+       3
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       4
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SAQ",
+      [
+       8
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "D5",
@@ -1063,12 +1656,13 @@ const DATA={
     "2017/18": "Name examples for 30S, 50S and nucleic acid inhibition.",
     "2018/19": "Fluoroquinolone example, mechanism and adverse effects.",
     "2020/21": "Macrolide in pneumonia, mechanism, effect on growth and adverse effects.",
-    "2023/24": "A rash after penicillin followed by a macrolide. Name the latter and describe its action.",
+    "2023/24": "SAQ on a macrolide after penicillin rash. The SEQ asks how penicillin acts and how resistance arises.",
     "2016/17": "Antimicrobial mechanisms and alternatives.",
     "2021/22": "Related mechanism question on trimethoprim and sulfamethoxazole.",
     "2019/20": "Pneumonia, antimicrobial mechanism and alternatives after adverse effects.",
     "2022/23": "Related task on a cell-wall inhibitor and its mechanism.",
-    "2025/26": "Related task on antibiotic class and mechanism, including cell-wall inhibition."
+    "2025/26": "Related task on antibiotic class and mechanism, including cell-wall inhibition.",
+    "2008/09": "Name an antibiotic group and describe its action in a pneumococcal case."
    },
    "parts": [
     {
@@ -1137,7 +1731,114 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2010/11": [
+     [
+      "MEQ",
+      [
+       10
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SAQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       6
+      ]
+     ]
+    ],
+    "2017/18": [
+     [
+      "SAQ",
+      [
+       6,
+       7
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SEQ",
+      [
+       9,
+       10
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SAQ",
+      [
+       2
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SEQ",
+      [
+       3
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SAQ",
+      [
+       3
+      ]
+     ],
+     [
+      "SEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       10,
+       11
+      ]
+     ]
+    ],
+    "2008/09": [
+     [
+      "MEQ",
+      [
+       9
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "T3",
@@ -1221,7 +1922,84 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2010/11": [
+     [
+      "SEQ",
+      [
+       11
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SAQ",
+      [
+       9,
+       10
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       6
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SAQ",
+      [
+       12,
+       13
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SEQ",
+      [
+       7,
+       8
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SEQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SEQ",
+      [
+       3
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       9
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "P4",
@@ -1239,7 +2017,8 @@ const DATA={
     "2016/17": "Intention, sequence, granulation tissue and factors.",
     "2018/19": "Pus, pink tissue, healing type, factors and complications.",
     "2020/21": "Healing mechanism and four delaying factors.",
-    "2021/22": "Diabetic thumb wound, intention and six healing factors."
+    "2021/22": "Diabetic thumb wound, intention and six healing factors.",
+    "2010/11": "Related prompt on factors affecting regeneration, with examples."
    },
    "parts": [
     {
@@ -1301,7 +2080,81 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2008/09": [
+     [
+      "SEQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2009/10": [
+     [
+      "SEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2014/15": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       5
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SEQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2010/11": [
+     [
+      "SEQ",
+      [
+       10
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "D6",
@@ -1403,7 +2256,65 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2014/15": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SAQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SEQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SAQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       4
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       10
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "V2",
@@ -1481,7 +2392,59 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2014/15": [
+     [
+      "SEQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2017/18": [
+     [
+      "SAQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       7
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SAQ",
+      [
+       11,
+       12
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SAQ",
+      [
+       2,
+       3
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SAQ",
+      [
+       2
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "P5",
@@ -1575,7 +2538,57 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2008/09": [
+     [
+      "MEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SAQ",
+      [
+       3
+      ]
+     ]
+    ],
+    "2022/23": [
+     [
+      "SAQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SAQ",
+      [
+       1
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "P6",
@@ -1676,7 +2689,58 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2008/09": [
+     [
+      "MEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2009/10": [
+     [
+      "MEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2020/21": [
+     [
+      "SAQ",
+      [
+       6,
+       7
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SAQ",
+      [
+       3
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SAQ",
+      [
+       1
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "M3",
@@ -1749,7 +2813,50 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2008/09": [
+     [
+      "MEQ",
+      [
+       8,
+       9
+      ]
+     ]
+    ],
+    "2010/11": [
+     [
+      "MEQ",
+      [
+       10
+      ]
+     ]
+    ],
+    "2017/18": [
+     [
+      "SAQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2021/22": [
+     [
+      "SEQ",
+      [
+       1
+      ]
+     ]
+    ],
+    "2025/26": [
+     [
+      "SEQ",
+      [
+       11
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "P7",
@@ -1764,7 +2871,8 @@ const DATA={
     "2016/17": "Cellular events and possible outcomes.",
     "2019/20": "Main cell and events leading to pus after a thorn injury.",
     "2023/24": "Main events and three outcomes after puncture.",
-    "2018/19": "Gardening injury, phagocytosis, clearance and two outcomes."
+    "2018/19": "Gardening injury, phagocytosis, clearance and two outcomes.",
+    "2015/16": "Related question about a surgical wound with pus and failure to unite."
    },
    "parts": [
     {
@@ -1818,7 +2926,57 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2014/15": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       5
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SEQ",
+      [
+       9
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2015/16": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "V1",
@@ -1888,7 +3046,25 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2020/21": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ],
+    "2023/24": [
+     [
+      "SAQ",
+      [
+       2
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "P3",
@@ -1972,7 +3148,17 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2025/26": [
+     [
+      "SAQ",
+      [
+       8
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "T4",
@@ -2045,10 +3231,49 @@ const DATA={
       {
        "label": "Medical Parasitology I & II · p. 28",
        "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=28"
+      },
+      {
+       "label": "Medical Entomology I and II · p. 82",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=82"
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2009/10": [
+     [
+      "MEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       6
+      ]
+     ]
+    ],
+    "2017/18": [
+     [
+      "SAQ",
+      [
+       6,
+       7
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "D7",
@@ -2135,7 +3360,35 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2015/16": [
+     [
+      "SAQ",
+      [
+       8,
+       10,
+       11
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       5
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SEQ",
+      [
+       10
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "P8",
@@ -2213,7 +3466,25 @@ const DATA={
       }
      ]
     }
-   ]
+   ],
+   "sources": {
+    "2009/10": [
+     [
+      "SEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2010/11": [
+     [
+      "SEQ",
+      [
+       11
+      ]
+     ]
+    ]
+   }
   },
   {
    "id": "D8",
@@ -2279,6 +3550,637 @@ const DATA={
       }
      ]
     }
+   ],
+   "sources": {
+    "2014/15": [
+     [
+      "SEQ",
+      [
+       8
+      ]
+     ]
+    ],
+    "2018/19": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "D9",
+   "title": "Receptor reserve and falling Emax",
+   "subject": "Pharmacology",
+   "tier": 2,
+   "sio": "Guide pp. 20–21 · Pharmacodynamics II 1, 4–5. Compare agonists and explain receptor blockade.",
+   "stem": "A full agonist produces a maximum response of 100 units. After a small proportion of receptors is irreversibly blocked, the curve moves right but still reaches 100. With more blockade it reaches only 60.",
+   "why": "The 2017/18 recall asks how to recognise spare receptors. The lecture connects the same idea to two phases of irreversible antagonism. The numbers here are for practice.",
+   "history": {
+    "2017/18": "SAQ 1 asks about agonist responses and evidence for spare receptors."
+   },
+   "sources": {
+    "2017/18": [
+     [
+      "SAQ",
+      [
+       6
+      ]
+     ]
+    ]
+   },
+   "potential": false,
+   "parts": [
+    {
+     "ask": "Define receptor reserve and explain why the first maximum is preserved.",
+     "points": [
+      "**Spare receptors** exist when maximal effect requires less than full receptor occupancy.",
+      "Blocking some receptors leaves **enough functional receptors** for the original maximum.",
+      "A greater agonist concentration may now be needed, causing the **rightward shift**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics II · p. 43",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=43"
+      },
+      {
+       "label": "Pharmacodynamics II · p. 41",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=41"
+      }
+     ]
+    },
+    {
+     "ask": "Explain the later reduction to 60 units. Compare it with a reversible competitive antagonist.",
+     "points": [
+      "More irreversible blockade **exhausts the reserve**.",
+      "Additional agonist cannot restore the unavailable receptors. **Emax falls**, showing reduced maximal efficacy.",
+      "For reversible competition at equilibrium, sufficient agonist can overcome the block and **preserve Emax**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics II · p. 41",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=41"
+      },
+      {
+       "label": "Pharmacodynamics II · p. 38",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=38"
+      }
+     ]
+    },
+    {
+     "ask": "Give two mechanisms for receptor reserve.",
+     "points": [
+      "**Receptor upregulation** increases the number available.",
+      "**Signal amplification** allows each occupied receptor to produce a larger downstream response."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics II · p. 44",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=44"
+      },
+      {
+       "label": "Pharmacodynamics II · p. 45",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=45"
+      }
+     ]
+    },
+    {
+     "ask": "A second ligand on its own gives only 60 units at full occupancy in the original untreated system. Classify and justify.",
+     "points": [
+      "It is a **partial agonist**.",
+      "It has **lower efficacy** than the full agonist even when all receptors are occupied."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics II · p. 23",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=23"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T5",
+   "title": "Culex and Mansonia in the field",
+   "subject": "Entomology",
+   "tier": 2,
+   "sio": "Guide p. 18 · Medical Entomology 1, 3, 6 and practical 3–4. Relate aquatic habitats to vector identity and disease.",
+   "stem": "At site A near rice fields, eggs lie in rafts. At site B in a vegetated swamp, larvae attach to water hyacinth roots. The survey team also visits houses with discarded cans.",
+   "why": "The three-genus comparison is explicit in 2019/20. The same habitat-to-control reasoning recurs in Japanese encephalitis and filariasis prompts.",
+   "history": {
+    "2009/10": "Brugia malayi, vector genus and breeding site.",
+    "2016/17": "Japanese encephalitis vector, lymphatic parasites and control.",
+    "2019/20": "Compare Aedes, Culex and Mansonia habitats and feeding times."
+   },
+   "sources": {
+    "2009/10": [
+     [
+      "MEQ",
+      [
+       5
+      ]
+     ]
+    ],
+    "2016/17": [
+     [
+      "Unclear",
+      [
+       6
+      ]
+     ]
+    ],
+    "2019/20": [
+     [
+      "SAQ",
+      [
+       12
+      ]
+     ]
+    ]
+   },
+   "potential": false,
+   "parts": [
+    {
+     "ask": "Identify the genus at site A. State its egg arrangement, usual biting period and a viral disease from this lecture.",
+     "points": [
+      "**Culex**.",
+      "The eggs form a floating **raft**.",
+      "Adults bite **throughout the night**.",
+      "A relevant example is **Japanese encephalitis**."
+     ],
+     "refs": [
+      {
+       "label": "Medical Entomology I and II · p. 71",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=71"
+      },
+      {
+       "label": "Medical Entomology I and II · p. 72",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=72"
+      }
+     ]
+    },
+    {
+     "ask": "Identify the genus at site B. Name the larval adaptation, adult biting pattern and one disease transmitted.",
+     "points": [
+      "**Mansonia**.",
+      "Its **modified siphon** hooks onto roots of aquatic plants.",
+      "Adults bite **by day and at night**.",
+      "The lecture example is **lymphatic filariasis**."
+     ],
+     "refs": [
+      {
+       "label": "Medical Entomology I and II · p. 78",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=78"
+      },
+      {
+       "label": "Medical Entomology I and II · p. 79",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=79"
+      }
+     ]
+    },
+    {
+     "ask": "Name the Aedes species associated with urban artificial containers and suggest one environmental measure.",
+     "points": [
+      "**Aedes aegypti**.",
+      "Remove or drain the cans as **source reduction**."
+     ],
+     "refs": [
+      {
+       "label": "Medical Entomology I and II · p. 66",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=66"
+      },
+      {
+       "label": "Medical Entomology I and II · p. 95",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=95"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N1",
+   "title": "Four receptor families in one case",
+   "subject": "Pharmacology",
+   "tier": 3,
+   "sio": "Guide p. 20 · Pharmacodynamics I 2–3. Link four receptor families to their signalling mechanisms.",
+   "stem": "A tutorial compares the actions of insulin, cortisol, acetylcholine at skeletal muscle and salbutamol in the bronchi. Identify the receptor family and the immediate cellular response for each.",
+   "why": "The lecture teaches all four families together. This comparison tests whether you can predict the intracellular event from the receptor type.",
+   "history": {},
+   "sources": {},
+   "potential": true,
+   "parts": [
+    {
+     "ask": "Trace insulin signalling from the receptor to glucose uptake.",
+     "points": [
+      "The insulin receptor is an **enzyme-linked receptor** with tyrosine kinase activity.",
+      "Binding triggers **autophosphorylation** of tyrosine residues on intracellular β subunits.",
+      "Signalling through **insulin receptor substrate (IRS)** helps regulate glucose uptake."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics I · p. 18",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=18"
+      },
+      {
+       "label": "Pharmacodynamics I · p. 19",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=19"
+      }
+     ]
+    },
+    {
+     "ask": "Explain how cortisol changes protein expression.",
+     "points": [
+      "Lipid-soluble cortisol binds an **intracellular receptor**.",
+      "The activated complex regulates **gene transcription**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics I · p. 20",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=20"
+      },
+      {
+       "label": "Pharmacodynamics I · p. 21",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=21"
+      }
+     ]
+    },
+    {
+     "ask": "Explain the rapid electrical response at the neuromuscular junction.",
+     "points": [
+      "The nicotinic receptor is a **ligand-gated ion channel**.",
+      "Opening the channel changes ion flux and **membrane potential**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics I · p. 12",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=12"
+      }
+     ]
+    },
+    {
+     "ask": "Trace the response to salbutamol.",
+     "points": [
+      "β₂ is a **G-protein-coupled receptor**.",
+      "Stimulation activates adenylyl cyclase and increases **cAMP**.",
+      "Bronchial smooth muscle **relaxes** and the airway dilates."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics I · p. 14",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=14"
+      },
+      {
+       "label": "Pharmacodynamics I · p. 17",
+       "url": "MDP10906/Pharmacodynamics%20I.pdf#page=17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N2",
+   "title": "Morphine and naloxone at the same receptor",
+   "subject": "Pharmacology",
+   "tier": 3,
+   "sio": "Guide pp. 20–21 · Pharmacodynamics II 1, 4–5. Distinguish agonism, partial agonism and reversible antagonism.",
+   "stem": "In the lecture case, a patient exposed to morphine develops shallow breathing, pinpoint pupils and reduced consciousness. A tutor compares naloxone with a partial agonist acting at the same receptor.",
+   "why": "The morphine example turns a familiar graph task into a clinical explanation. The specific drug pairing was not identified in the written recalls reviewed.",
+   "history": {},
+   "sources": {},
+   "potential": true,
+   "parts": [
+    {
+     "ask": "Name the receptor and explain the respiratory finding.",
+     "points": [
+      "Morphine acts at **μ-opioid receptors**.",
+      "Excessive receptor activation causes **respiratory depression**, seen as shallow breathing."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics II · p. 32",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=32"
+      },
+      {
+       "label": "Pharmacodynamics II · p. 33",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=33"
+      }
+     ]
+    },
+    {
+     "ask": "Explain the action of naloxone at that receptor.",
+     "points": [
+      "Naloxone is a **reversible competitive antagonist**.",
+      "It competes with morphine for the **same binding site**.",
+      "It binds without activating the receptor, reducing the effect of **morphine occupancy**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics II · p. 33",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=33"
+      }
+     ]
+    },
+    {
+     "ask": "Predict two features of the morphine concentration–response curve at a fixed antagonist concentration.",
+     "points": [
+      "**Rightward shift** with increased apparent EC₅₀.",
+      "**Unchanged Emax** when sufficient agonist can outcompete the antagonist."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics II · p. 37",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=37"
+      },
+      {
+       "label": "Pharmacodynamics II · p. 38",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=38"
+      }
+     ]
+    },
+    {
+     "ask": "How does a partial agonist differ from naloxone alone and why can it reduce a full agonist’s effect at a fixed dose?",
+     "points": [
+      "Alone it has **positive efficacy**, unlike a neutral antagonist.",
+      "Even at full occupancy its response is **submaximal**.",
+      "It competes for the same receptors and replaces some full agonist with **weaker activation**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacodynamics II · p. 23",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=23"
+      },
+      {
+       "label": "Pharmacodynamics II · p. 27",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=27"
+      },
+      {
+       "label": "Pharmacodynamics II · p. 29",
+       "url": "MDP10906/Pharmacodynamics%20II.pdf#page=29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N3",
+   "title": "An isolated pink hepatocyte",
+   "subject": "Pathology",
+   "tier": 3,
+   "sio": "Guide p. 11 · Irreversible cell injury 3. Identify apoptosis and contrast it with necrosis.",
+   "stem": "In a liver section from a patient with viral hepatitis, a single intensely pink hepatocyte has a condensed nucleus. Neighbouring cells remain viable and there is no inflammatory cuff around this cell.",
+   "why": "The lecture image on p. 38 tests a different skill from tracing hypoxia. Recognise the pattern, then connect it to physiological cell removal and tumour suppression.",
+   "history": {},
+   "sources": {},
+   "potential": true,
+   "parts": [
+    {
+     "ask": "Name the process and give three supporting findings.",
+     "points": [
+      "**Apoptosis**, a form of programmed cell death.",
+      "An **individual cell** dies among viable cells.",
+      "The hepatocyte is eosinophilic with a **pyknotic nucleus**.",
+      "There is no obvious **local inflammatory response** surrounding this cell."
+     ],
+     "refs": [
+      {
+       "label": "Irreversible cell injury notes for student · p. 3",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=3"
+      },
+      {
+       "label": "Irreversible cell injury notes for student · p. 37",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=37"
+      },
+      {
+       "label": "Irreversible cell injury notes for student · p. 38",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=38"
+      }
+     ]
+    },
+    {
+     "ask": "Contrast the usual extent of necrosis with this example and name two changes associated with irreversible injury.",
+     "points": [
+      "Necrosis typically affects a **group of cells or a tissue region**.",
+      "**Membrane damage** compromises cellular integrity.",
+      "**Calcium influx** raises intracellular calcium."
+     ],
+     "refs": [
+      {
+       "label": "Irreversible cell injury notes for student · p. 3",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=3"
+      },
+      {
+       "label": "Irreversible cell injury notes for student · p. 5",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "ask": "Give two physiological examples of apoptosis and explain one protective role after DNA damage.",
+     "points": [
+      "Removal of cells between developing **digits** during embryogenesis.",
+      "Deletion of **self-reactive T cells** in immune development.",
+      "Eliminating cells with **irreparable DNA damage** helps prevent malignant transformation."
+     ],
+     "refs": [
+      {
+       "label": "Irreversible cell injury notes for student · p. 34",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=34"
+      },
+      {
+       "label": "Irreversible cell injury notes for student · p. 35",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=35"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N4",
+   "title": "Fungal disease by depth and immunity",
+   "subject": "Microbiology",
+   "tier": 3,
+   "sio": "Guide p. 15 · Medical mycology 3–5. Classify fungal disease and link common fungi to clinical patterns.",
+   "stem": "A tutor shows three diagnoses from the skin mycology table, followed by a case of meningitis in a person with advanced HIV. Use the lecture classification.",
+   "why": "The revision lecture groups infections first by depth, then by host defences. This allows linked classification and organism questions in one stem.",
+   "history": {},
+   "sources": {},
+   "potential": true,
+   "parts": [
+    {
+     "ask": "Classify pityriasis versicolor, dermatophytosis and fungal mycetoma by depth. Give a lecture organism for each.",
+     "points": [
+      "Pityriasis versicolor is **superficial**.",
+      "**Malassezia furfur** is the example.",
+      "Dermatophytosis is **cutaneous**.",
+      "**Trichophyton** is one example. Microsporum or Epidermophyton also fits.",
+      "Fungal mycetoma is **subcutaneous**.",
+      "The lecture lists **Madurella mycetomatis**."
+     ],
+     "refs": [
+      {
+       "label": "Microbiology revision · p. 58",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=58"
+      }
+     ]
+    },
+    {
+     "ask": "Contrast the host defences in the two systemic groups in the lecture.",
+     "points": [
+      "A primary pathogenic **dimorphic fungus** may cause disease in an immunocompetent host with sufficient exposure.",
+      "**Opportunistic fungi** typically cause disease when host defences are impaired."
+     ],
+     "refs": [
+      {
+       "label": "Microbiology revision · p. 59",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=59"
+      }
+     ]
+    },
+    {
+     "ask": "Name the lecture example associated with meningitis in advanced HIV and one fungus associated with opportunistic pneumonia.",
+     "points": [
+      "**Cryptococcus neoformans** for meningitis.",
+      "**Pneumocystis jirovecii** for Pneumocystis pneumonia."
+     ],
+     "refs": [
+      {
+       "label": "Microbiology revision · p. 60",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=60"
+      },
+      {
+       "label": "Microbiology revision · p. 61",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=61"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N5",
+   "title": "Acute, chronic or latent infection",
+   "subject": "Microbiology",
+   "tier": 3,
+   "sio": "Guide p. 15 · Virology 9–10. Distinguish patterns of persistence and factors affecting severity.",
+   "stem": "Three teaching graphs show A, a brief peak followed by clearance, B, ongoing replication for years, and C, long silent intervals interrupted by reactivation.",
+   "why": "The lecture gives three time courses. This is a way to test clinical reasoning without asking for another list of viral structures.",
+   "history": {},
+   "sources": {},
+   "potential": true,
+   "parts": [
+    {
+     "ask": "Classify each graph and pair it with a lecture example.",
+     "points": [
+      "A is **acute**.",
+      "**Influenza** or norovirus.",
+      "B is **chronic**.",
+      "**Hepatitis B** or HIV.",
+      "C is **latent** with reactivation.",
+      "**Herpes simplex** or varicella-zoster."
+     ],
+     "refs": [
+      {
+       "label": "Virology · p. 13",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=13"
+      }
+     ]
+    },
+    {
+     "ask": "Explain why absence of symptoms alone cannot establish latency.",
+     "points": [
+      "**Asymptomatic infection** can overlap with other time courses.",
+      "Virus can be **shed without symptoms**, so symptoms alone do not establish the replication pattern."
+     ],
+     "refs": [
+      {
+       "label": "Virology · p. 12",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=12"
+      },
+      {
+       "label": "Virology · p. 13",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=13"
+      }
+     ]
+    },
+    {
+     "ask": "Give one viral and one host factor that could explain differences in severity.",
+     "points": [
+      "**Immune evasion** can reduce the effectiveness of host antiviral responses.",
+      "**Weakened host immunity** can increase the risk of severe disease."
+     ],
+     "refs": [
+      {
+       "label": "Virology · p. 16",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N6",
+   "title": "Fly larvae in a chronic wound",
+   "subject": "Entomology",
+   "tier": 3,
+   "sio": "Guide p. 18 · Medical Entomology 2 and practical 5. Recognise medically important flies and their diverse roles.",
+   "stem": "A wound contains fly larvae. In another case, a diabetic foot ulcer is discussed as an example of controlled larval debridement. The lecturer contrasts this with flies that carry parasites.",
+   "why": "The contrast between infestation and a medical use is drawn directly from pp. 52 and 56. It tests the role of the arthropod in each case.",
+   "history": {},
+   "sources": {},
+   "potential": true,
+   "parts": [
+    {
+     "ask": "Define myiasis. Identify the developmental stage and the insect order.",
+     "points": [
+      "**Infestation of living tissue** by flies in their immature stage.",
+      "The relevant stage is the **larva**, or maggot.",
+      "The order is **Diptera**."
+     ],
+     "refs": [
+      {
+       "label": "Medical Entomology I and II · p. 48",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=48"
+      },
+      {
+       "label": "Medical Entomology I and II · p. 52",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=52"
+      }
+     ]
+    },
+    {
+     "ask": "Name the species used in the lecture example, the purpose of its medical use and a second wound example.",
+     "points": [
+      "**Lucilia cuprina**, the green bottle fly.",
+      "Controlled larval therapy assists **wound debridement**.",
+      "The lecture also cites **burn wounds**."
+     ],
+     "refs": [
+      {
+       "label": "Medical Entomology I and II · p. 56",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=56"
+      }
+     ]
+    },
+    {
+     "ask": "Match leishmaniasis and onchocerciasis to their vectors and causative parasites.",
+     "points": [
+      "**Phlebotomus** sandflies transmit leishmaniasis in the lecture example.",
+      "The agent is a **Leishmania** species.",
+      "**Simulium** blackflies transmit onchocerciasis.",
+      "The agent is **Onchocerca volvulus**."
+     ],
+     "refs": [
+      {
+       "label": "Medical Entomology I and II · p. 86",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=86"
+      },
+      {
+       "label": "Medical Entomology I and II · p. 88",
+       "url": "MDP10906/Medical%20Entomology%20I%20and%20II.pdf#page=88"
+      }
+     ]
+    }
    ]
   }
  ],
@@ -2305,12 +4207,12 @@ const DATA={
   "2025/26"
  ],
  "notes": [
-  "pp. 8–9 · Older MEQs with a recall disclaimer.",
-  "p. 5 · MEQ and short SEQ fragments.",
+  "pp. 8–9 · MEQ and SEQ with a recall disclaimer.",
+  "p. 5 · MEQ and short SEQ fragments. The EC₅₀ table has no explicit question label.",
   "pp. 10–11 · MEQ and SEQ.",
   "pp. 8–9 · SEQ.",
-  "pp. 8–11 · Fragmentary written questions and annotations.",
-  "pp. 5–6 · Brief topic list for two SAQs and six SEQs.",
+  "pp. 8–11 · Fragmentary written questions and annotations. The page heading says MEQ, but questions 1 and 2 sit under the more specific SEQ label.",
+  "pp. 5–6 · Brief topic list for two SAQs and six SEQs. No item-level labels. “Unclear” avoids assigning a format by guesswork.",
   "pp. 6–8 · Mostly short prompts.",
   "pp. 6–7 · SAQ-labelled recall.",
   "pp. 8–13 · SEQ and SAQ.",
@@ -2320,7 +4222,7 @@ const DATA={
   "pp. 1–6 · SAQ and SEQ. Counted the PDF once, excluding its Word copy.",
   "pp. 8–11 · SAQ and SEQ. No 2024/25 end-of-block written recall was available."
  ],
- "intro": "**How to read the evidence.** Each row counts distinct end-of-block sittings with a related written task, including older SAQs and MEQs. Rows overlap. A hit can cover just one part of an essay. Senior recalls may omit material or paraphrase the examiner. Quizzes and objective papers are excluded. The latest three available sittings carry most weight in the study order, followed by longer recurrence, current objectives and how well the parts fit a linked case. Tiers are judgements, not probabilities. No 2024/25 written EOB paper was available.",
+ "intro": "Each row counts distinct end-of-block sittings with a related written task, including older SAQs and MEQs. Rows overlap. A hit can cover just one part of an essay. Senior recalls may omit material or paraphrase the examiner. Quizzes and objective papers are excluded. The latest three available sittings carry most weight in the study order, followed by longer recurrence, current objectives and how well the parts fit a linked case. Tiers are judgements, not probabilities. No 2024/25 written EOB paper was available.",
  "signals": [
   {
    "id": "T1",
@@ -2421,7 +4323,23 @@ const DATA={
     "2021/22"
    ]
   }
- ]
+ ],
+ "papers": {
+  "2008/09": "Past%20Year/Block%202/EOBE/others/EOBE%202%202008-2009.pdf",
+  "2009/10": "Past%20Year/Block%202/EOBE/others/EOBE%202%202009-2010%281%29.pdf",
+  "2010/11": "Past%20Year/Block%202/EOBE/others/EOBE%202%202010-2011.pdf",
+  "2014/15": "Past%20Year/Block%202/EOBE/others/EOBE%202%202014-2015.pdf",
+  "2015/16": "Past%20Year/Block%202/EOBE/others/EOBE%202%202015-2016.pdf",
+  "2016/17": "Past%20Year/Block%202/EOBE/others/EOBE%202%202016-2017.pdf",
+  "2017/18": "Past%20Year/Block%202/EOBE/others/EOBE%202%202017-2018.pdf",
+  "2018/19": "Past%20Year/Block%202/EOBE/BLOCK%202%20EOBE%201819.pdf",
+  "2019/20": "Past%20Year/Block%202/EOBE/BLOCK%202%20EOBE%201920.pdf",
+  "2020/21": "Past%20Year/Block%202/EOBE/BLOCK%202%20EOBE%202021.pdf",
+  "2021/22": "Past%20Year/Block%202/EOBE/BLOCK%202%20EOBE%202122/MDP10208%20EOBE%202021%20SEQ%20%26%20SAQ.pdf",
+  "2022/23": "Past%20Year/Block%202/EOBE/BLOCK%202%20EOBE%202223/BLOCK%202%20EOBE%202223%20SAQ%20SEQ.pdf",
+  "2023/24": "Past%20Year/Block%202/EOBE/BLOCK%202%20EOBE%202324/B2%20EOBE%20SEQ%202024.pdf",
+  "2025/26": "Past%20Year/Block%202/EOBE/BLOCK%202%20EOBE%202526.pdf"
+ }
 };
 const $=s=>document.querySelector(s), main=$('main'), Q=DATA.questions, ids=DATA.mock, mock=ids.map(id=>Q.find(q=>q.id===id)), key='mdp10906-seq-v1'
 const pages=['Dashboard','Recall trends','Question bank','Predicted paper','Rapid recall','Checklist']
@@ -2430,9 +4348,40 @@ const rich=x=>e(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replaceAll('\n','<br>
 const btn=(a,t,v='',c='')=>'<button class="'+c+'" data-a="'+a+'" data-v="'+e(v)+'">'+t+'</button>'
 const h=(top,title,sub='')=>'<div><div class=kicker>'+top+'</div><h1>'+title+'</h1>'+(sub?'<p class=muted>'+sub+'</p>':'')+'</div>'
 const idx=q=>Q.indexOf(q), count=q=>Object.keys(q.history).length
-const badge=q=>'<span class="tag t'+q.tier+'">Tier '+q.tier+'</span>'
+const badge=q=>q.potential?'<span class="tag extra">Potential</span>':'<span class="tag t'+q.tier+'">Tier '+q.tier+'</span>'
+const newest=DATA.years.slice().reverse()
+const formatName={'SEQ':'Structured essay','SAQ':'Short answer','MEQ':'Modified essay',Unclear:'Question type not assigned in this recall'}
+function paperLink(year,n,label,title,cls=''){
+ return '<a class="paperLink '+cls+'" href="'+e(DATA.papers[year])+'#page='+n+'" target="_blank" rel="noopener noreferrer" title="'+e(title+' · '+year+' · PDF p. '+n)+'">'+label+'</a>'
+}
+function citation(q,y){
+ const entries=q.sources[y], [fmt,[page]]=entries[0]
+ const links=entries.flatMap(([type,pp])=>pp.map(n=>paperLink(y,n,type+' · p. '+n+' ↗',formatName[type],type)))
+ return '<div class=recall>'+paperLink(y,page,'<b>'+y+' ↗</b> '+rich(q.history[y]),fmt,'summaryLink')+'<div class=row>'+links.join('')+'</div></div>'
+}
+const basis=q=>q.potential?'New application':count(q)+' related recall year'+(count(q)===1?'':'s')
+function evidence(q){
+ const context=q.potential?'<p class=muted>This exact task was not identified in the reviewed written recalls. It is included for syllabus coverage and does not count as a past appearance.</p>':''
+ return '<details><summary>Why this topic? · '+basis(q)+'</summary><p>'+rich(q.why)+'</p><p><b>Current SIO</b> · '+rich(q.sio)+'</p><p>'+scope(q)+'</p>'+context+newest.filter(y=>q.history[y]).map(y=>citation(q,y)).join('')+'</details>'
+}
+function heatmap(){
+ const topics=ranked.filter(q=>count(q)).sort((a,b)=>count(b)-count(a))
+ const rows=topics.map(q=>{
+  const title=btn('topic',e(q.title),idx(q),'link')
+  const cells=newest.map(y=>{
+   const formats=q.sources[y]||[]
+   const links=formats.map(([type,[n]])=>paperLink(y,n,type,formatName[type]+' · '+q.title,type)).join('')
+   return '<td data-year="'+y+'" class="'+(links?'match':'empty')+'">'+(links||'–')+'</td>'
+  })
+  return '<tr><th scope=row>'+title+'<small>'+count(q)+' / '+DATA.years.length+' years</small></th>'+cells.join('')+'</tr>'
+ })
+ return '<div id=matrix class=card><div class=kicker>Written papers · newest first</div><h2>All years by topic</h2><p>Select a topic for its recalled tasks or a question type to open the original PDF page. A year counts once even when two question types appear.</p><div class="row legend">'+Object.entries(formatName).map(([code,label])=>'<span><b class="'+code+'">'+code+'</b> '+label+'</span>').join('')+'</div><p class=muted>2016/17 lists two SAQs and six SEQs without identifying individual types. Empty years are shown as dashes on desktop and omitted on small screens. Only topics with recall evidence appear here.</p><div class=scroller tabindex="0" aria-label="Scrollable recall table"><table><thead><tr><th scope=col>Topic</th>'+newest.map(y=>'<th scope=col>'+y+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div></div>'
+}
+function trends(){
+ const topic=selectedTopic!==null?Q[selectedTopic]:null
+ return h('Evidence','Recall trends','Follow the format labels to the papers. The summaries reflect senior recollections, so wording and coverage may differ from the exam.')+heatmap()+'<div id="topic">'+(topic?topicCard(topic):'')+'</div><div class=card><h2>How to read the counts</h2><p>'+rich(DATA.intro)+'</p><details><summary>Coverage by year</summary>'+DATA.years.map((y,i)=>'<p>'+paperLink(y,Number(DATA.notes[i].match(/\d+/)[0]),'<b>'+e(y)+' ↗</b> · '+rich(DATA.notes[i]),'Written section')+'</p>').join('')+'</details></div>'+signals()
+}
 const scope=q=>Array.from(new Set((q.sio.match(/pp?\. [0-9, –]+/)?.[0]||'').match(/\d+/g)||[])).map(n=>'<a target="_blank" rel="noopener" href="MDP10906/Student%20guidebook.pdf#page='+n+'">Guide p. '+n+' ↗</a>').join(' · ')
-const evidence=q=>'<details><summary>Why this topic? · '+count(q)+' related recall year'+(count(q)===1?'':'s')+'</summary><p>'+rich(q.why)+'</p><p><b>Current SIO</b> · '+rich(q.sio)+'</p><p>'+scope(q)+'</p>'+DATA.years.slice().reverse().filter(y=>q.history[y]).map(y=>'<p><b>'+e(y)+'</b> · '+rich(q.history[y])+'</p>').join('')+'</details>'
 const fresh=()=>({text:{},scores:{},stars:{},level:{},exam:null,night:matchMedia('(prefers-color-scheme: dark)').matches,size:100})
 let state=fresh()
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
@@ -2452,7 +4401,7 @@ const levels=['Unrated','Review again','Mastered']
 const contains=(q,k)=>{let i=['All progress','Unattempted','Attempted','Bookmarked','Review again','Mastered'].indexOf(k);return i<=0||[!attempted(q),attempted(q),state.stars[q.id],state.level[q.id]===levels[1],done(q)][i-1]}
 const ranked=Q.slice().sort((a,b)=>a.tier-b.tier)
 function list(qs,check=false){
- return qs.map((q,i)=>'<div class=item><span class=num>'+String(i+1).padStart(2,'0')+'</span>'+badge(q)+'<div class=grow><strong>'+(state.stars[q.id]?'★ ':'')+e(q.title)+'</strong><small>'+e(q.subject)+' · '+count(q)+' related recall year'+(count(q)===1?'':'s')+(done(q)?' · ✓ Mastered':state.level[q.id]===levels[1]?' · Review again':attempted(q)?' · Attempted':'')+'</small></div>'+(check?'<div class=buttons>'+btn('rate',e(state.level[q.id]||levels[0])+' ↻',idx(q),'soft')+btn('star',state.stars[q.id]?'★ Saved':'☆ Save',idx(q))+'</div>':'')+btn('open','Study →',idx(q))+'</div>').join('')||'<p>No matches. Try another filter.</p>'
+ return qs.map((q,i)=>'<div class=item><span class=num>'+String(i+1).padStart(2,'0')+'</span>'+badge(q)+'<div class=grow><strong>'+(state.stars[q.id]?'★ ':'')+e(q.title)+'</strong><small>'+e(q.subject)+' · '+basis(q)+(done(q)?' · ✓ Mastered':state.level[q.id]===levels[1]?' · Review again':attempted(q)?' · Attempted':'')+'</small></div>'+(check?'<div class=buttons>'+btn('rate',e(state.level[q.id]||levels[0])+' ↻',idx(q),'soft')+btn('star',state.stars[q.id]?'★ Saved':'☆ Save',idx(q))+'</div>':'')+btn('open','Study →',idx(q))+'</div>').join('')||'<p>No matches. Try another filter.</p>'
 }
 function art(){
  const cell=(x,y,r)=>'<g transform="translate('+x+' '+y+') scale('+r/100+')"><circle r="99" fill="#287668" stroke="#d7e9c4" stroke-width="1.4"/><circle r="93" fill="none" stroke="#a9d8bf" stroke-dasharray="1.5 3" stroke-width="5"/>'+Array.from({length:96},(_,i)=>'<circle cx="'+(Math.cos(i*2.4)*Math.sqrt(i)*8.7)+'" cy="'+(Math.sin(i*2.4)*Math.sqrt(i)*8.7)+'" r="'+(i%4+1)+'" fill="#b3e0c1" opacity=".6"/>').join('')+'<path d="M-50 -20C-45 -80 8 -65 28 -44S80 17 40 50 -10 28 -30 35 -70 10 -50 -20Z" stroke="#d9efaf" stroke-width="2" fill="#113e44"/><circle cx="4" cy="-14" r="20" fill="#bbdeb6"/><circle cx="28" cy="20" r="11" fill="#8dd4b8"/></g>'
@@ -2465,14 +4414,10 @@ function graph(q){
 }
 function dashboard(){
  let n=Q.filter(done).length, next=ranked.filter(q=>!done(q))
- return '<div class=grid><div class=hero>'+art()+'<div class=kicker>MDP10906 &nbsp; / &nbsp; Paraclinical sciences</div><h1>Block 2 revision</h1><p>'+Q.length+' structured essays with lecture links, ranked for your final revision.</p><div class=row>'+btn('open',next.length?'Study next →':'Revisit the bank →',idx(next[0]||ranked[0]))+btn('nav','Predicted paper',3)+'</div></div><div class=card><div class=kicker>Your progress</div><span class=stats>'+n+' / '+Q.length+'</span> mastered<progress aria-label="Mastered" value="'+n+'" max="'+Q.length+'"></progress><div class=rule>'+Q.filter(attempted).length+' attempted · '+Q.filter(q=>contains(q,levels[1])).length+' to review</div>'+btn('nav','Open checklist →',5,'link')+'</div></div><div class=grid><div class=card><div class=between><h2>Study order</h2>'+btn('nav','All questions →',2,'link')+'</div><p class=muted>Start with Tier 1. Follow with Tier 2, then use Tier 3 for extra coverage. Counts include related tasks. To sit the mock unseen, start it before studying the first four questions.</p>'+list((next.length?next:ranked).slice(0,6))+'</div><div class=stack style="align-content:start"><div class=card><div class=kicker>Exam rehearsal</div><h2>4 SEQs · 60 minutes</h2><p>Allow 15 minutes each. The four predictions are practice choices. The SEQ component contributes 30% of the block grade.</p><p><a target="_blank" rel="noopener" href="MDP10906/Student%20guidebook.pdf#page=25">Assessment ↗</a> · <a target="_blank" rel="noopener" href="MDP10906/Student%20guidebook.pdf#page=46">Timetable ↗</a></p>'+btn('nav','View predicted paper →',3,'soft')+'</div><div class=card><div class=kicker>Short on time?</div><h2>One part at a time</h2><p>Say the answer aloud, then check the scoring points against your slides.</p>'+btn('nav','Rapid recall →',4,'soft')+'</div><div class=card><h2>What came up?</h2><p>Compare ten recurring tasks from the five latest available papers, then explore '+DATA.years.length+' cohorts.</p>'+btn('nav','Explore recalls →',1,'link')+'</div></div></div>'
+ return '<div class=grid><div class=hero>'+art()+'<div class=kicker>MDP10906 &nbsp; / &nbsp; Paraclinical sciences</div><h1>Block 2 revision</h1><p>'+Q.length+' structured essays with lecture links, including six new cases beyond the recalls.</p><div class=row>'+btn('open',next.length?'Study next →':'Revisit the bank →',idx(next[0]||ranked[0]))+btn('nav','Predicted paper',3)+'</div></div><div class=card><div class=kicker>Your progress</div><span class=stats>'+n+' / '+Q.length+'</span> mastered<progress aria-label="Mastered" value="'+n+'" max="'+Q.length+'"></progress><div class=rule>'+Q.filter(attempted).length+' attempted · '+Q.filter(q=>contains(q,levels[1])).length+' to review</div>'+btn('nav','Open checklist →',5,'link')+'</div></div><div class=grid><div class=card><div class=between><h2>Study order</h2>'+btn('nav','All questions →',2,'link')+'</div><p class=muted>Start with Tier 1. Follow with Tier 2, then use Tier 3 for extra coverage. Counts include related tasks. To sit the mock unseen, start it before studying the first four questions.</p>'+list((next.length?next:ranked).slice(0,6))+'</div><div class=stack style="align-content:start"><div class=card><div class=kicker>Exam rehearsal</div><h2>4 SEQs · 60 minutes</h2><p>Allow 15 minutes each. The four predictions are practice choices. The SEQ component contributes 30% of the block grade.</p><p><a target="_blank" rel="noopener" href="MDP10906/Student%20guidebook.pdf#page=25">Assessment ↗</a> · <a target="_blank" rel="noopener" href="MDP10906/Student%20guidebook.pdf#page=46">Timetable ↗</a></p>'+btn('nav','View predicted paper →',3,'soft')+'</div><div class=card><div class=kicker>Short on time?</div><h2>One part at a time</h2><p>Say the answer aloud, then check the scoring points against your slides.</p>'+btn('nav','Rapid recall →',4,'soft')+'</div><div class=card><h2>What came up?</h2><p>Open the original SAQ, SEQ and MEQ pages across '+DATA.years.length+' cohorts.</p>'+btn('nav','Explore recalls →',1,'link')+'</div></div></div>'
 }
 function signals(){
- return '<div class=card><div class=kicker>Recent written questions</div><h2>Recurring tasks and examples</h2><p>These counts use just the five available sittings from 2020/21 to 2025/26. Each row tracks the specific prompt shown. Open a question to compare its model answer with the lecture.</p>'+DATA.signals.map(s=>'<div class=rule><div class=between><b>'+e(s.task)+'</b>'+btn('open',s.years.length+' / 5 · Practise →',idx(Q.find(q=>q.id===s.id)),'soft')+'</div><small>'+s.years.join(' · ')+'</small><p>'+e(s.cue)+'</p></div>').join('')+'</div>'
-}
-function trends(){
- let topic=selectedTopic!==null?Q[selectedTopic]:null
- return h('Evidence','Recall trends','Start with specific repeats. In the full table below, tap any topic or dot for the recalled tasks. A dash means no match was found.')+'<div class=card><p>'+rich(DATA.intro)+'</p><details><summary>Coverage by year</summary>'+DATA.years.map((y,i)=>'<p><b>'+e(y)+'</b> · '+rich(DATA.notes[i]||'')+'</p>').join('')+'</details></div>'+signals()+'<div class=card><h2>All years by topic</h2><p>Includes related tasks. Scroll across for later years.</p><div class=scroller><table><thead><tr><th>Topic</th><th>Years</th>'+DATA.years.map(y=>'<th>'+e(y)+'</th>').join('')+'</tr></thead><tbody>'+ranked.slice().sort((a,b)=>count(b)-count(a)).map(q=>'<tr><td>'+btn('topic',e(q.title),idx(q),'link')+'</td><td>'+count(q)+'</td>'+DATA.years.map(y=>q.history[y]?'<td class=hit>'+btn('topic','<span aria-label="'+e(q.title+' '+y)+'">●</span>',idx(q))+'</td>':'<td>–</td>').join('')+'</tr>').join('')+'</tbody></table></div></div><div id="topic">'+(topic?topicCard(topic):'')+'</div>'
+ return '<div class=card><div class=kicker>Recent written questions</div><h2>Recurring tasks and examples</h2><p>These counts use just the five available sittings from 2020/21 to 2025/26. Each row tracks the specific prompt shown. Open a question to compare its model answer with the lecture.</p>'+DATA.signals.map(s=>'<div class=rule><div class=between><b>'+e(s.task)+'</b>'+btn('open',s.years.length+' / 5 · Practise →',idx(Q.find(q=>q.id===s.id)),'soft')+'</div><small>'+s.years.map(y=>{const q=Q.find(t=>t.id===s.id),[fmt,[n]]=q.sources[y][0];return paperLink(y,n,y+' '+fmt+' ↗',s.task)}).join(' · ')+'</small><p>'+e(s.cue)+'</p></div>').join('')+'</div>'
 }
 function topicCard(q){return '<div class=card><div class=between><h2>'+e(q.title)+'</h2>'+btn('open','Study →',idx(q))+'</div>'+evidence(q).replace('<details>','<details open>')+'</div>'}
 const verbs=q=>[...new Set(q.parts.flatMap(p=>p.ask.toLowerCase().match(/\b(?:outline|give|discuss|contrast|illustrate|name|differentiate|describe|explain|state|calculate|draw|identify|classify|compare|label|justify|list|define|interpret|predict|distinguish|suggest|specify)\b/g)||[]))].map(v=>v[0].toUpperCase()+v.slice(1))
@@ -2486,10 +4431,10 @@ function lectures(q){
 }
 function bank(){
  if(detail!==null)return question(Q[detail])
- return h('Practice · 10 marks per essay','Question bank','Write an answer, then reveal one part at a time. Each suggested point earns one practice mark. Check the lecture page for context. If your PDF viewer opens at the cover, use the page number on the link.')+'<div class="card row filters"><input aria-label="Search the bank" type=search id=search placeholder="Search facts, SIOs or examples…" value="'+e(filter.search||'')+'">'+select('tier','All tiers',['Tier 1','Tier 2','Tier 3'])+select('subject','All subjects',[...new Set(Q.map(q=>q.subject))])+select('type','All tasks',[...new Set(Q.flatMap(verbs))].sort())+select('year','All related recall years',DATA.years.slice().reverse())+select('lecture','All lectures',[...new Set(Q.flatMap(lectures))].sort())+select('sio','All SIOs',[...new Set(Q.map(q=>q.sio))].sort())+select('progress','All progress',['Unattempted','Attempted','Bookmarked','Review again','Mastered'])+btn('clear','Clear filters')+'</div><div class=card id=results>'+results()+'</div>'
+ return h('Practice · 10 marks per essay','Question bank','Write an answer, then reveal one part at a time. Each suggested point earns one practice mark. Check the lecture page for context. If your PDF viewer opens at the cover, use the page number on the link.')+'<div class="card between"><div class=grow><h2>Potential new questions</h2><p class=muted>Six extra cases based on lecture examples and current SIOs. No matching full task was found in the written recalls.</p></div>'+btn('potential','Study the six cases →','','soft')+'</div><div class="card row filters"><input aria-label="Search the bank" type=search id=search placeholder="Search facts, SIOs or examples…" value="'+e(filter.search||'')+'">'+select('basis','All evidence',['Recall-backed','Potential new questions'])+select('tier','All tiers',['Tier 1','Tier 2','Tier 3'])+select('subject','All subjects',[...new Set(Q.map(q=>q.subject))])+select('type','All tasks',[...new Set(Q.flatMap(verbs))].sort())+select('year','All related recall years',DATA.years.slice().reverse())+select('lecture','All lectures',[...new Set(Q.flatMap(lectures))].sort())+select('sio','All SIOs',[...new Set(Q.map(q=>q.sio))].sort())+select('progress','All progress',['Unattempted','Attempted','Bookmarked','Review again','Mastered'])+btn('clear','Clear filters')+'</div><div class=card id=results>'+results()+'</div>'
 }
 function results(){
- let f=filter, qs=ranked.filter(q=>(!f.tier||'Tier '+q.tier===f.tier)&&(!f.subject||q.subject===f.subject)&&(!f.type||verbs(q).includes(f.type))&&(!f.sio||q.sio===f.sio)&&(!f.lecture||lectures(q).includes(f.lecture))&&(!f.year||q.history[f.year])&&contains(q,f.progress)&&(!f.search||f.search.toLowerCase().trim().split(/\s+/).every(t=>JSON.stringify(q).toLowerCase().includes(t))))
+ let f=filter, qs=ranked.filter(q=>(!f.basis||(q.potential?'Potential new questions':'Recall-backed')===f.basis)&&(!f.tier||'Tier '+q.tier===f.tier)&&(!f.subject||q.subject===f.subject)&&(!f.type||verbs(q).includes(f.type))&&(!f.sio||q.sio===f.sio)&&(!f.lecture||lectures(q).includes(f.lecture))&&(!f.year||q.history[f.year])&&contains(q,f.progress)&&(!f.search||f.search.toLowerCase().trim().split(/\s+/).every(t=>JSON.stringify(q).toLowerCase().includes(t))))
  return '<div class=kicker>'+qs.length+' of '+Q.length+' questions</div>'+list(qs)
 }
 const marks=p=>p.points.length+' mark'+(p.points.length===1?'':'s')
@@ -2504,7 +4449,7 @@ function parts(q,mode){
  let store=mode==='study'?state:state.exam
  return q.parts.map((p,i)=>{
   let k=partID(q,i)
-  return '<div class=rule><div class=row><label class=grow for="write-'+e(k)+'">'+letter(i)+') '+rich(p.ask)+'</label><small>'+marks(p)+'</small></div>'+(mode==='review'?'<p class="answer" style="white-space:pre-wrap">'+e(store.text[k]||'No written response.')+'</p>':'<textarea id="write-'+e(k)+'" data-text="'+e(k)+'" rows="'+Math.max(3,p.points.length)+'" placeholder="Write your answer here…">'+e(store.text[k]||'')+'</textarea>')+(mode==='exam'?'':mode==='review'?keyCard(q,i,mode):'<details><summary>Reveal answer &amp; marking points</summary>'+keyCard(q,i,mode)+'</details>')+'</div>'
+  return '<div class=rule><div class=row><label class=grow for="write-'+e(k)+'">'+letter(i)+') '+rich(p.ask)+(p.revision&&store.text[k]?'<small>'+e(p.revision)+'</small>':'')+'</label><small>'+marks(p)+'</small></div>'+(mode==='review'?'<p class="answer" style="white-space:pre-wrap">'+e(store.text[k]||'No written response.')+'</p>':'<textarea id="write-'+e(k)+'" data-text="'+e(k)+'" rows="'+Math.max(3,p.points.length)+'" placeholder="Write your answer here…">'+e(store.text[k]||'')+'</textarea>')+(mode==='exam'?'':mode==='review'?keyCard(q,i,mode):'<details><summary>Reveal answer &amp; marking points</summary>'+keyCard(q,i,mode)+'</details>')+'</div>'
  }).join('')
 }
 const points=(q,store)=>q.parts.reduce((n,p,i)=>n+(store.scores[partID(q,i)]||[]).filter(Boolean).length,0)
@@ -2544,6 +4489,7 @@ function finish(expired){
  state.exam.pos=0
  save()
  render()
+ remember()
 }
 function tick(){
  if(!running())return
@@ -2560,6 +4506,68 @@ function render(top=true){
  if(top)scrollTo(0,0)
  tick()
 }
+const routes=['dashboard','trends','bank','paper','cards','checklist']
+history.scrollRestoration='manual'
+const panes=()=>Array.from(main.querySelectorAll('details'))
+function route(){
+ if(page===2&&detail!==null)return 'bank/'+Q[detail].id
+ if(page===2&&filter.basis==='Potential new questions')return 'bank/new'
+ if(page===1&&selectedTopic!==null)return 'trends/'+Q[selectedTopic].id
+ if(page===4){
+  const card=rapidDeck()[rapid]
+  if(card)return 'cards/'+card.q.id+'/'+(card.i+1)
+ }
+ if(page===3&&state.exam)return 'paper/'+(state.exam.pos+1)
+ return routes[page]
+}
+function snapshot(){
+ const matrix=$('.scroller')
+ return {version:2,page,id:Q[detail]?.id,topic:Q[selectedTopic]?.id,returnPage,filter,rapidFilter,rapidType,card:rapidDeck()[rapid]?.q.id,part:rapidDeck()[rapid]?.i,
+  exam:state.exam?.end,position:state.exam?.pos,phase:state.exam?.phase,y:scrollY,matrix:[matrix?.scrollLeft||0,matrix?.scrollTop||0],expanded:panes().map(d=>d.open)}
+}
+let pending=0
+function remember(push=false){
+ clearTimeout(pending)
+ const url='#/'+route()
+ if(push&&location.hash!==url)history.pushState(snapshot(),'',url)
+ else history.replaceState(snapshot(),'',url)
+}
+function later(){
+ clearTimeout(pending)
+ const hash=location.hash
+ pending=setTimeout(()=>{if(hash===location.hash)remember()},150)
+}
+function restore(saved){
+ clearTimeout(pending)
+ const [path,id,num]=location.hash.slice(2).split('/')
+ const s=saved?.version===2?saved:{}
+ const find=id=>{const i=Q.findIndex(q=>q.id===id);return i<0?null:i}
+ page=Math.max(0,routes.indexOf(path))
+ detail=page===2?find(id):null
+ selectedTopic=page===1?find(id):null
+ returnPage=s.returnPage??2
+ filter=s.filter||(page===2&&id==='new'?{basis:'Potential new questions'}:{})
+ rapidFilter=s.rapidFilter||''
+ rapidType=s.rapidType||''
+ rapid=Math.max(0,rapidDeck().findIndex(c=>c.q.id===(page===4?id:s.card)&&c.i===(page===4?Number(num)-1:s.part)))
+ if(running()){page=3;detail=null}
+ const samePaper=page===3&&state.exam&&s.exam===state.exam.end&&s.phase===state.exam.phase
+ if(samePaper&&mock[s.position]){state.exam.pos=s.position;save()}
+ render()
+ if(s.page===page&&(page!==3||samePaper)){
+  panes().forEach((d,i)=>{if(i<s.expanded.length)d.open=s.expanded[i]})
+  $('.scroller')?.scrollTo(...s.matrix)
+  scrollTo(0,s.y)
+ }else if(page===2&&filter.basis==='Potential new questions')return 'bank/new'
+ if(page===1&&selectedTopic!==null)$('#topic').scrollIntoView()
+ remember()
+}
+window.addEventListener('popstate',ev=>restore(ev.state))
+window.addEventListener('scroll',later,{passive:true})
+main.addEventListener('scroll',later,true)
+main.addEventListener('toggle',later,true)
+main.addEventListener('input',ev=>{if(ev.target.id==='search')later()})
+main.addEventListener('change',ev=>{if(ev.target.dataset.f)remember()})
 document.addEventListener('input',ev=>{
  const t=ev.target
  if(t.id==='search'){filter.search=t.value;$('#results').innerHTML=results()}
@@ -2577,9 +4585,10 @@ document.addEventListener('input',ev=>{
 document.addEventListener('change',ev=>{
  const t=ev.target, {f,score,i}=t.dataset
  if(f==='rapidTopic'||f==='rapidTask'){
+  remember()
   if(f==='rapidTopic')rapidFilter=t.value
   else rapidType=t.value
-  rapid=0;render(false)
+  rapid=0;render(false);remember(true)
  }else if(f){filter[f]=t.value;$('#results').innerHTML=results()}
  if(score){
   const review=page===3, store=review?state.exam:state
@@ -2599,11 +4608,14 @@ document.addEventListener('click',ev=>{
   theme();save();return
  }
  if(running()&&Date.now()>=state.exam.end)return finish(true)
- if(a==='nav'){page=n;detail=null}
+ const navigate=['nav','open','topic','nextCard','prevCard','showAll','start','jump','potential','retry'].includes(a)
+ if(navigate)remember()
+ if(a==='nav'){page=n;detail=null;if(n===1)selectedTopic=null}
  if(a==='open'){if(detail===null)returnPage=page;page=2;detail=n}
  if(a==='clear')filter={}
+ if(a==='potential')filter={basis:'Potential new questions'}
  if(a==='topic'){
-  selectedTopic=n;$('#topic').innerHTML=topicCard(q);$('#topic').scrollIntoView({block:'start'});return
+  selectedTopic=n;$('#topic').innerHTML=topicCard(q);$('#topic').scrollIntoView({block:'start'});remember(true);return
  }
  if(['rate','star','again','master'].includes(a)){
   if(a==='star')state.stars[q.id]=!state.stars[q.id]
@@ -2639,10 +4651,11 @@ document.addEventListener('click',ev=>{
  }
  save()
  render()
+ remember(navigate)
 })
 theme()
 save()
-render()
+restore(history.state)
 setInterval(tick,500)
 document.addEventListener('visibilitychange',tick)
 </script>
