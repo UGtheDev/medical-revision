@@ -1,0 +1,2650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#133d41">
+<title>Block 2 · SEQ revision</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f5ef;--card:#fffefa;--ink:#173435;--muted:#586c69;--line:#d8dfda;--teal:#006a60;--pale:#def2e9;--deep:#103c40;--accent:#c9efad;--gold:#ffdea0;--shadow:0 4px 14px #16363305}
+:root.dark{color-scheme:dark;--bg:#0d1b1b;--card:#152928;--ink:#f1f2e7;--muted:#aac2bc;--line:#344948;--teal:#88dfc5;--pale:#214540;--shadow:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap,main,footer{width:min(1130px,92%);margin:auto}
+main{padding:2rem 0;min-height:72vh}
+.row,.between,.buttons,.toolbar,nav,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.between{justify-content:space-between}
+.toolbar{padding:.95rem 0;justify-content:space-between}
+.brand{font-weight:760;line-height:1.2;letter-spacing:-.035em;font-size:1.18rem}
+.brand svg{width:2.35rem;color:var(--teal)}
+small,.muted,footer{color:var(--muted);font-size:.87rem}
+footer{padding:1rem 0 3rem;border-top:1px solid var(--line)}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:.65rem;padding:.6rem .84rem;background:var(--card);min-width:0;max-width:100%;line-height:1.4}
+button,select{cursor:pointer;font-size:.88rem;font-weight:620}
+button,a{touch-action:manipulation}
+button:hover,select:hover{border-color:var(--teal);color:var(--teal)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #de9127;outline-offset:3px}
+.primary,.selected{background:var(--ink);color:var(--card);border-color:transparent}
+.primary:hover,.selected:hover{background:var(--teal);color:var(--card)}
+.active,.soft{color:var(--teal);background:var(--pale);border-color:transparent}
+.link,nav button{border:0;background:transparent;color:var(--teal);padding:.35rem 0}
+.link:hover,a:hover{text-decoration:underline}
+nav{gap:1.45rem}
+nav button{color:var(--muted);padding:.5rem 0 .8rem;border-bottom:3px solid transparent;border-radius:0}
+nav button[aria-current]{border-color:var(--teal);color:var(--teal)}
+a{color:var(--teal);text-underline-offset:.2em}
+h1,h2,h3,p{margin:0 0 .75rem}
+h1,h2,h3{line-height:1.15;letter-spacing:-.035em}
+h1{font-size:clamp(1.95rem,4vw,3.15rem);font-weight:680}
+h2{font-size:1.4rem}h3{font-size:1.1rem}
+.kicker{font-size:.73rem;letter-spacing:.105em;font-weight:750;text-transform:uppercase;color:var(--teal);margin-bottom:.55rem}
+.card,.hero{padding:clamp(1rem,2.5vw,1.75rem);background:var(--card);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow)}
+.stack{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.grid{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(260px,1fr);gap:1rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fffefa;padding:clamp(1.35rem,4vw,2.65rem);border:0}
+.hero .kicker{color:var(--accent)}
+.hero p{color:#d2e4df;max-width:37ch;margin-bottom:1.5rem}
+.hero button{color:var(--deep);background:var(--accent);border:0;padding:.8rem 1rem}
+.hero button:hover{background:white}
+.art{position:absolute;right:-3rem;top:-10%;height:125%;z-index:-1;opacity:.66;mask-image:linear-gradient(90deg,transparent,black 45%);max-width:48%}
+.hero h1{font:normal clamp(2.2rem,4.5vw,3.6rem)/1.04 Georgia,serif;letter-spacing:-.04em}
+.stats{font-size:2.5rem;font-weight:650;letter-spacing:-.07em;line-height:1.2}
+progress{width:100%;height:.65rem;accent-color:var(--teal);border:0;border-radius:2rem;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--teal)}
+.rule{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+.item{display:flex;align-items:center;gap:1rem;border-top:1px solid var(--line);padding:.92rem 0}
+.item:last-child{padding-bottom:0}
+.grow{flex:1;min-width:0}
+.item strong{display:block;font-size:1.04rem;line-height:1.35}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;white-space:nowrap;font-size:.74rem;font-weight:700;padding:.22rem .52rem;border-radius:.45rem}
+.t1{background:#ffdfd2;color:#922e0b}.t2{background:#ffeabc;color:#754805}.t3{background:#deebef;color:#34576b}
+details{margin-top:.85rem}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+summary:hover{text-decoration:underline}
+textarea{width:100%;resize:vertical;margin-top:.5rem;background:var(--bg)}
+label{display:block;font-weight:620}
+.answer{padding:1rem;background:var(--pale);border-radius:.65rem;margin:.7rem 0}
+.answer label{display:flex;gap:.6rem;font-weight:400;align-items:flex-start;padding:.32rem 0;cursor:pointer}
+input[type=checkbox]{accent-color:var(--teal);width:1.1rem;height:1.1rem;flex-shrink:0;margin-top:.3rem}
+.refs a{display:block;font-weight:620;font-size:.9rem;margin:.3rem 0}
+.filters>*{flex:1 1 9rem}
+.filters input{flex:1 0 100%;width:100%}
+details p{margin-top:.7rem}
+.scroller{overflow:auto;max-height:65vh}
+table{border-spacing:.25rem;width:100%;text-align:center;font-size:.84rem}
+th{position:sticky;top:0;background:var(--card);padding:.35rem;white-space:nowrap;z-index:1}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--card);text-align:left;max-width:13rem}
+th:first-child{z-index:2}
+td:first-child button{text-align:left;font-size:.84rem}
+td:not(:first-child){border-radius:.4rem;background:var(--bg);color:var(--muted)}
+td.hit{background:var(--pale)}td.hit button{display:block;width:100%;color:var(--teal);background:transparent;border-color:transparent}
+#timer{font:700 1.5rem monospace}
+.clockbar{position:sticky;top:0;z-index:2;background:var(--card);padding:.7rem;border:1px solid var(--line);border-radius:.75rem}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.art{opacity:.38}nav{gap:.4rem 1rem}nav button{font-size:.82rem;padding:.25rem 0 .55rem}}
+@media(max-width:600px){.wrap,main,footer{width:94%}main{padding:1rem 0}.item{gap:.6rem;flex-wrap:wrap}.item .grow{flex:1 1 42%}.item .num{display:none}.item .buttons{width:100%}.art{opacity:.2}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}nav button{font-size:.8rem}th:first-child,td:first-child{max-width:7.5rem;min-width:6rem}.brand{font-size:1rem}.toolbar button{padding:.38rem .5rem}textarea,input,select{font-size:1rem}.tag{font-size:.7rem}.card{padding:.95rem}.clockbar{gap:.3rem}.clockbar button{padding:.5rem .72rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="toolbar">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path fill="var(--card)" d="M16 8h8v8h8v8h-8v8h-8v-8H8v-8h8z"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>Block 2 · SEQ</div>
+<div class="row"><button data-a="smaller" aria-label="Decrease text size">A−</button><button data-a="larger" aria-label="Increase text size">A+</button><button data-a="theme" id="theme">Dark</button></div>
+</div>
+<nav aria-label="Sections"></nav>
+</div>
+</header>
+<main></main>
+<footer><div class="between"><span>MDP10906 · Paraclinical Sciences &nbsp; / &nbsp; Independent revision resource</span><span id="storage" role="status"></span></div></footer>
+<script>
+const DATA={
+ "questions": [
+  {
+   "id": "T1",
+   "title": "Forest fever and malaria hosts",
+   "tier": 1,
+   "sio": "LU3 · pp. 17–18 · Introduction 1–2 and Medical Parasitology I–II. Define host roles, identify blood stages and explain fever.",
+   "why": "All five available sittings from 2020/21 onwards include malaria. The monkey exposure in 2020/21 and 2023/24 maps directly to Emerging Infections p. 12. Other years test different species. Fever mechanisms below use CDC detail beyond the lecture.",
+   "stem": "A farmer in Sarawak develops fever and rigors after working near a forest frequented by macaques. Malaria is confirmed. Consider the zoonotic species highlighted in the Borneo lecture example.",
+   "history": {
+    "2010/11": "Plasmodium life cycle, species and prevention.",
+    "2015/16": "Malaria stage and species recognition.",
+    "2016/17": "Malaria host types and life cycle.",
+    "2019/20": "Plasmodium stages and erythrocytic periods.",
+    "2020/21": "Kapit farmer, monkeys, stages and intermediate host.",
+    "2021/22": "Plantation case, blood forms, fever and vector.",
+    "2022/23": "Malaria stages, definitive host and vector. Hypnozoite clue points away from knowlesi.",
+    "2023/24": "Forest and monkeys, reservoir, intermediate host and blood stages.",
+    "2025/26": "Zoonotic malaria, peripheral film stages and fever."
+   },
+   "subject": "Parasitology",
+   "parts": [
+    {
+     "ask": "Name the likely species and define zoonosis.",
+     "points": [
+      "**Plasmodium knowlesi** is the leading possibility from this exposure.",
+      "A **zoonosis** is an infection naturally transmitted from vertebrate animals to humans, here via a mosquito."
+     ],
+     "refs": [
+      {
+       "label": "Emerging Infectious Diseases - TCS 04.12.2026 · p. 12",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Emerging%20Infectious%20Diseases%20-%20TCS%2004.12.2026.pdf#page=12"
+      },
+      {
+       "label": "Introduction to Medical Parasitology · p. 38",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=38"
+      }
+     ]
+    },
+    {
+     "ask": "Identify the reservoir, definitive host and human host role. Explain each assignment.",
+     "points": [
+      "**Macaques** maintain the parasite without humans and are a reservoir for human infection.",
+      "The female **Anopheles** mosquito is the definitive host because sexual reproduction occurs there.",
+      "A **human** is an intermediate host supporting asexual development in liver and red cells."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Medical Parasitology · p. 37",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=37"
+      },
+      {
+       "label": "Introduction to Medical Parasitology · p. 35",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=35"
+      },
+      {
+       "label": "Introduction to Medical Parasitology · p. 46",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=46"
+      },
+      {
+       "label": "Emerging Infectious Diseases - TCS 04.12.2026 · p. 12",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Emerging%20Infectious%20Diseases%20-%20TCS%2004.12.2026.pdf#page=12"
+      },
+      {
+       "label": "Medical Parasitology I & II · p. 20",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=20"
+      }
+     ]
+    },
+    {
+     "ask": "Name three parasite forms that may be seen in peripheral blood films.",
+     "points": [
+      "**Trophozoite**, including the early ring form.",
+      "Erythrocytic **schizont**.",
+      "**Gametocyte**. A sporozoite is the inoculated form, not one of these red-cell stages."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Medical Parasitology · p. 49",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=49"
+      },
+      {
+       "label": "Medical Parasitology I & II · p. 16",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=16"
+      },
+      {
+       "label": "Medical Parasitology I & II · p. 11",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=11"
+      }
+     ]
+    },
+    {
+     "ask": "Link the red-cell cycle to fever and rigors.",
+     "points": [
+      "Infected erythrocytes **rupture**, releasing merozoites and parasite products.",
+      "These products stimulate host cells to release **pyrogenic cytokines**, causing fever and rigors."
+     ],
+     "refs": [
+      {
+       "label": "Medical Parasitology I & II · p. 28",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=28"
+      },
+      {
+       "label": "Introduction to Medical Parasitology · p. 49",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=49"
+      },
+      {
+       "label": "Supplement · CDC · malaria fever",
+       "url": "https://www.cdc.gov/malaria/hcp/clinical-features/index.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "title": "Dental caries and the bacterial wall",
+   "tier": 1,
+   "sio": "LU2 · pp. 14–16 · Bacteriology 2, 3, 5 and Lab diagnosis 7–9. Relate cell structures to disease and identification.",
+   "why": "The tooth clue maps to the plaque example on General Bacteriology p. 7. Compare both walls side by side, then explain why loss of cross-links matters.",
+   "stem": "A child has progressive destruction of tooth enamel. The plaque contains alpha-haemolytic Gram-positive cocci arranged in chains.",
+   "history": {
+    "2008/09": "Pneumococcus morphology, haemolysis and Gram result.",
+    "2009/10": "Gram-positive staining principles.",
+    "2021/22": "Pneumonia, identification and two wall contrasts.",
+    "2022/23": "Skin infection, wall comparison and a wall-active drug.",
+    "2023/24": "Related S. aureus morphology and penicillin action.",
+    "2025/26": "Organism in a tooth, disease, tests, wall comparison and antibiotic mechanism."
+   },
+   "subject": "Microbiology",
+   "parts": [
+    {
+     "ask": "Name the likely organism in full and its associated disease.",
+     "points": [
+      "**Streptococcus mutans**.",
+      "**Dental caries**."
+     ],
+     "refs": [
+      {
+       "label": "General Bacteriology · p. 7",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/General%20Bacteriology%202025-26%20SFI.pdf#page=7"
+      },
+      {
+       "label": "Bacterial classification & identification · p. 22",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=22"
+      }
+     ]
+    },
+    {
+     "ask": "Predict the catalase and optochin findings for this streptococcus.",
+     "points": [
+      "**Catalase negative**, as expected for streptococci.",
+      "**Optochin resistant**, unlike the typically sensitive pneumococcus. These findings alone do not establish species."
+     ],
+     "refs": [
+      {
+       "label": "Bacterial classification & identification · p. 45",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=45"
+      },
+      {
+       "label": "Bacterial classification & identification · p. 21",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=21"
+      }
+     ]
+    },
+    {
+     "ask": "Compare Gram-positive with Gram-negative envelopes in three paired statements.",
+     "points": [
+      "Peptidoglycan is **thick** in Gram-positive and **thin** in Gram-negative walls.",
+      "Gram-positive bacteria lack an **outer membrane**. Gram-negative bacteria have one containing LPS.",
+      "**Lipoteichoic acid** occurs in Gram-positive envelopes and is absent in Gram-negative envelopes."
+     ],
+     "refs": [
+      {
+       "label": "Bacterial classification & identification · p. 7",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=7"
+      },
+      {
+       "label": "General Bacteriology · p. 12",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/General%20Bacteriology%202025-26%20SFI.pdf#page=12"
+      },
+      {
+       "label": "Bacterial classification & identification · p. 6",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=6"
+      }
+     ]
+    },
+    {
+     "ask": "Explain how penicillin causes lysis of a susceptible growing cell.",
+     "points": [
+      "It binds **penicillin-binding proteins** involved in transpeptidation.",
+      "This prevents new **peptidoglycan cross-links** from forming during growth.",
+      "The weakened wall cannot withstand **osmotic pressure**, so the cell lyses."
+     ],
+     "refs": [
+      {
+       "label": "Microbiology revision · p. 53",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=53"
+      },
+      {
+       "label": "General Bacteriology · p. 13",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/General%20Bacteriology%202025-26%20SFI.pdf#page=13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "title": "Salbutamol and ipratropium in asthma",
+   "subject": "Pharmacology",
+   "tier": 1,
+   "sio": "Guide pp. 19, 21, 23 · Dosage forms 8, PK I 4, cholinergic antagonists 1–2, adrenergic agonists 1–2, 4. Explain inhaled delivery, first pass and receptor effects.",
+   "why": "Two recent recalls name salbutamol. Dosage Forms p. 53 asks how to reach the lungs quickly in asthma. Adrenergic Agonists pp. 27–30 pair that route with the receptor and tremor.",
+   "stem": "A teenager with asthma receives inhaled salbutamol and ipratropium. Her wheeze improves, but she notices a dry mouth.",
+   "history": {
+    "2022/23": "Salbutamol plus ipratropium in asthma, inhaler advantages, receptors and dry mouth.",
+    "2025/26": "A child on salbutamol. Dosage form, mechanism, swallowed fraction and first pass."
+   },
+   "parts": [
+    {
+     "ask": "Name a suitable pressurised dosage form for salbutamol and give two reasons for its use.",
+     "points": [
+      "Use a **metered-dose inhaler (MDI)** that releases a measured aerosol.",
+      "Direct delivery to the **airways** allows a rapid local effect.",
+      "Less systemic exposure can limit **skeletal muscle β₂ stimulation** and tremor."
+     ],
+     "refs": [
+      {
+       "label": "Dosage Form and Routes of Administration · p. 49",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Dosage%20Form%20and%20Routes%20of%20Administration.pdf#page=49"
+      },
+      {
+       "label": "Dosage Form and Routes of Administration · p. 53",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Dosage%20Form%20and%20Routes%20of%20Administration.pdf#page=53"
+      },
+      {
+       "label": "Adrenergic Agonist pdf · p. 28",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=28"
+      },
+      {
+       "label": "Adrenergic Agonist pdf · p. 29",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=29"
+      }
+     ]
+    },
+    {
+     "ask": "Explain how each drug relieves bronchospasm.",
+     "points": [
+      "Salbutamol is a selective **β₂-adrenoceptor agonist**.",
+      "It relaxes **bronchial smooth muscle**, dilating the airways.",
+      "Ipratropium is a short-acting **muscarinic antagonist** that blocks M₃ receptors among others.",
+      "It opposes **acetylcholine-induced bronchoconstriction**, reducing airway smooth muscle tone."
+     ],
+     "refs": [
+      {
+       "label": "Adrenergic Agonist pdf · p. 27",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=27"
+      },
+      {
+       "label": "Cholinergic Antagonists- DEZ · p. 9",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Antagonists-%20DEZ.pdf#page=9"
+      },
+      {
+       "label": "Physiology of Autonomic Nervous System (2026) · p. 29",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Physiology%20of%20Autonomic%20Nervous%20System%20%282026%29.pdf#page=29"
+      }
+     ]
+    },
+    {
+     "ask": "Which drug best explains the dry mouth? Give the mechanism.",
+     "points": [
+      "**Ipratropium** blocks muscarinic stimulation of salivary glands, reducing secretion."
+     ],
+     "refs": [
+      {
+       "label": "Cholinergic Antagonists- DEZ · p. 9",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Antagonists-%20DEZ.pdf#page=9"
+      },
+      {
+       "label": "Cholinergic Antagonists- DEZ · p. 19",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Antagonists-%20DEZ.pdf#page=19"
+      },
+      {
+       "label": "Physiology of Autonomic Nervous System (2026) · p. 29",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Physiology%20of%20Autonomic%20Nervous%20System%20%282026%29.pdf#page=29"
+      }
+     ]
+    },
+    {
+     "ask": "Some aerosol is swallowed. Explain how first-pass metabolism limits systemic exposure to this fraction.",
+     "points": [
+      "After **intestinal absorption**, portal blood carries the drug to the liver before it enters the systemic circulation.",
+      "**Presystemic metabolism** reduces the fraction reaching systemic blood unchanged, lowering its bioavailability."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics I · p. 6",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=6"
+      },
+      {
+       "label": "Pharmacokinetics I · p. 7",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "title": "Puncture wound · cardinal signs and recruitment",
+   "subject": "Pathology",
+   "tier": 1,
+   "sio": "LU1 · p. 11 · 3.2–3.6 · Explain the cardinal signs, vascular and cellular events, oedema and mediators.",
+   "why": "The recalls repeatedly use a thorn or nail injury. The current cat-bite case asks the same sequence from signs to cellular events. Practise naming a mediator and its effect together.",
+   "stem": "A day after a cat bites her middle finger, a woman has a warm, red, painful swelling around the puncture and difficulty flexing the finger.",
+   "history": {
+    "2010/11": "Cardinal signs and histamine.",
+    "2014/15": "Red, swollen thigh and cellular events.",
+    "2015/16": "Redness and swelling after injury.",
+    "2016/17": "Redness, swelling, cellular events and outcomes.",
+    "2019/20": "Rose thorn in a finger, cardinal signs and pus.",
+    "2020/21": "Injured hand, four signs and their mechanisms.",
+    "2021/22": "Nail puncture of thumb, vascular events and signs.",
+    "2022/23": "Nail puncture of foot, four signs and two mechanisms.",
+    "2023/24": "Nail puncture of thumb, two main events, signs and outcomes.",
+    "2018/19": "Gardening prick, vascular and cellular events, phagocytosis and outcomes."
+   },
+   "parts": [
+    {
+     "ask": "Identify the pathological process and name the fifth cardinal sign represented by reduced flexion.",
+     "points": [
+      "**Acute inflammation** at the puncture site.",
+      "**Functio laesa**, or loss of function."
+     ],
+     "refs": [
+      {
+       "label": "Acute Inflammation Case scenario student · p. 5",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Case%20scenario_student_26-27.pdf#page=5"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 14",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=14"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 15",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=15"
+      }
+     ]
+    },
+    {
+     "ask": "Explain redness and warmth, swelling, and pain. Relate each to a chemical mediator.",
+     "points": [
+      "**Histamine** dilates arterioles. Increased local blood flow causes rubor and calor.",
+      "Histamine increases **venular permeability**. Protein-rich fluid escapes into the interstitium, producing oedema or tumor.",
+      "**PGE₂** sensitises nerve endings to bradykinin and other pain mediators, producing dolor."
+     ],
+     "refs": [
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 15",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=15"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 33",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=33"
+      }
+     ]
+    },
+    {
+     "ask": "Describe how neutrophils leave the circulation and reach the injury. Include the adhesion molecules involved.",
+     "points": [
+      "**Margination** occurs as stasis redistributes neutrophils towards the endothelial surface.",
+      "Transient **selectin** bonds allow rolling.",
+      "Leukocyte **integrins** bind endothelial ligands, producing firm adhesion.",
+      "**Diapedesis** occurs mainly in postcapillary venules. PECAM-1 helps neutrophils cross endothelial junctions.",
+      "**Chemotaxis** guides cells up a gradient of attractants such as C5a, IL-8 or LTB₄."
+     ],
+     "refs": [
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 41",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=41"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 42",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=42"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 43",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=43"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 44",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=44"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 45",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=45"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "title": "The single white stripe",
+   "tier": 1,
+   "sio": "LU3 · p. 18 · Medical Entomology lecture 1, 3, 5–6 and practical 2–4. Identify the vector and relate control to its habits.",
+   "why": "The two latest recalls both mention a single white stripe. The arbovirus lecture supplies the disease examples. The dedicated entomology deck is missing, so use the labelled supplements for identification, habits and control.",
+   "stem": "A mosquito survey finds larvae in water held by discarded tyres. The black adults have banded legs and a single white longitudinal stripe along the dorsal thorax.",
+   "history": {
+    "2015/16": "Dengue, larval habitat and control.",
+    "2018/19": "Dengue, Aedes breeding, feeding and stage-specific control.",
+    "2019/20": "Aedes, Culex and Mansonia habitats, feeding times and control.",
+    "2023/24": "Tyres, containers, single streak and three diseases.",
+    "2025/26": "Single stripe, scientific name, biting time, habitat, pathogen and control."
+   },
+   "subject": "Entomology",
+   "parts": [
+    {
+     "ask": "Give the full scientific name and isolate the decisive adult clue.",
+     "points": [
+      "**Aedes albopictus** (Asian tiger mosquito).",
+      "A **single median white stripe** on the upper thorax distinguishes this example. Containers alone cannot resolve species."
+     ],
+     "refs": [
+      {
+       "label": "Guidebook · scope only · p. 18",
+       "url": "MDP10906/Student%20guidebook.pdf#page=18"
+      },
+      {
+       "label": "Supplement · UWI · adult markings, p. 1",
+       "url": "https://sta.uwi.edu/fst/lifesciences/sites/default/files/lifesciences/images/Aedes%20albopictus%20-%20Asian%20Tiger%20Mosquito.pdf#page=1"
+      }
+     ]
+    },
+    {
+     "ask": "Describe the usual biting period and an immature habitat.",
+     "points": [
+      "Predominantly **day-biting**, often with morning and late afternoon peaks.",
+      "Larvae develop in **water-filled containers**, including discarded tyres."
+     ],
+     "refs": [
+      {
+       "label": "Guidebook · scope only · p. 18",
+       "url": "MDP10906/Student%20guidebook.pdf#page=18"
+      },
+      {
+       "label": "Supplement · ECDC · tiger mosquito",
+       "url": "https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-albopictus"
+      },
+      {
+       "label": "Supplement · CDC · breeding sites",
+       "url": "https://www.cdc.gov/dengue/transmission/"
+      }
+     ]
+    },
+    {
+     "ask": "Name three viral diseases associated with Aedes mosquitoes and the shared genome type of these viruses.",
+     "points": [
+      "**Dengue**.",
+      "**Zika**.",
+      "**Chikungunya**.",
+      "All three have **positive-sense single-stranded RNA** genomes."
+     ],
+     "refs": [
+      {
+       "label": "Emerging Infectious Diseases - TCS 04.12.2026 · p. 25",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Emerging%20Infectious%20Diseases%20-%20TCS%2004.12.2026.pdf#page=25"
+      },
+      {
+       "label": "Emerging Infectious Diseases - TCS 04.12.2026 · p. 26",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Emerging%20Infectious%20Diseases%20-%20TCS%2004.12.2026.pdf#page=26"
+      },
+      {
+       "label": "Virology · p. 11",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=11"
+      }
+     ]
+    },
+    {
+     "ask": "Give one measure against immature stages and one to reduce bites from adults.",
+     "points": [
+      "**Empty and scrub** water-holding containers weekly to remove eggs and aquatic stages.",
+      "Use **mosquito repellent** on exposed skin during daytime activity to reduce bites."
+     ],
+     "refs": [
+      {
+       "label": "Guidebook · scope only · p. 18",
+       "url": "MDP10906/Student%20guidebook.pdf#page=18"
+      },
+      {
+       "label": "Supplement · ECDC · tiger mosquito",
+       "url": "https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-albopictus"
+      },
+      {
+       "label": "Supplement · CDC · mosquito control",
+       "url": "https://www.cdc.gov/mosquitoes/during-an-outbreak/index.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P1",
+   "title": "Invasive carcinoma · grade and TNM stage",
+   "subject": "Pathology",
+   "tier": 1,
+   "sio": "LU1 · p. 13 · 8.3 and 9.7–9.9 · Distinguish benign from malignant behaviour and recognise malignant morphology.",
+   "why": "The two latest available written recalls both compare tumours. The breast case in the neoplasia discussion adds an axillary node and asks how grade differs from stage.",
+   "stem": "A breast biopsy shows high-grade invasive carcinoma. An ipsilateral axillary node contains carcinoma cells. Imaging shows no distant deposits.",
+   "history": {
+    "2008/09": "Colonic carcinoma, staging and spread to nodes and liver.",
+    "2009/10": "Compare benign and malignant neoplasms.",
+    "2010/11": "Compare benign and malignant features.",
+    "2015/16": "Contrast lung carcinoma with a benign tumour and name routes of spread.",
+    "2018/19": "Compare three features, grade versus stage and routes of spread.",
+    "2020/21": "Pathological features, tumour stage and its significance.",
+    "2021/22": "Grade versus stage and three pathways of spread.",
+    "2022/23": "Differentiation, natural course, grade and stage.",
+    "2023/24": "Comparison including telomerase activity and natural course.",
+    "2025/26": "Compare pathological features and explain cancer staging."
+   },
+   "parts": [
+    {
+     "ask": "Compare a benign neoplasm with a malignant one in differentiation, invasion, metastatic potential and telomerase activity.",
+     "points": [
+      "**Differentiation** is usually good in benign tumours. Malignant tumours range from well differentiated to anaplastic.",
+      "**Local growth** is expansile and often circumscribed in benign tumours. Malignant tumours infiltrate and destroy adjacent tissue.",
+      "Benign tumours **do not metastasise**. Malignant tumours can seed distant sites.",
+      "Benign tumours generally retain baseline **telomerase** activity. Most malignant tumours activate it to maintain telomeres."
+     ],
+     "refs": [
+      {
+       "label": "Lecture notes Neoplasia · p. 13",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=13"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 24",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=24"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 25",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=25"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 27",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=27"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 34",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=34"
+      }
+     ]
+    },
+    {
+     "ask": "Distinguish grading from staging and explain the significance of high grade.",
+     "points": [
+      "**Grade** estimates biological aggressiveness microscopically from differentiation, architecture and mitotic activity.",
+      "A **high grade** generally predicts more aggressive behaviour and a poorer prognosis than a low grade.",
+      "**Stage** records anatomical extent using clinical, imaging and pathological findings."
+     ],
+     "refs": [
+      {
+       "label": "Case discussion neoplasia year 1 lecture · p. 7",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Case%20discussion%20neoplasia%20year%201%20lecture.pdf#page=7"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 62",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=62"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 63",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=63"
+      }
+     ]
+    },
+    {
+     "ask": "Apply each TNM component. State where there is insufficient evidence to assign a category.",
+     "points": [
+      "**T** describes the primary tumour’s size or local extent. This stem gives too little information for a T category.",
+      "**N** describes regional nodal involvement. The axillary metastasis indicates node-positive disease. A precise N category requires further details.",
+      "**M** records distant metastasis. No distant disease is evident clinically, so this is **cM0**."
+     ],
+     "refs": [
+      {
+       "label": "Lecture notes Neoplasia · p. 65",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=65"
+      },
+      {
+       "label": "Case discussion neoplasia year 1 lecture · p. 9",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Case%20discussion%20neoplasia%20year%201%20lecture.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "title": "Half-life, loading dose and steady state",
+   "subject": "Pharmacology",
+   "tier": 1,
+   "sio": "Guide p. 20 · PK III 1–3. Interpret Vd, t½ and Css in single and multiple dosing.",
+   "why": "The 75% fall calculation recurs with different drugs. PK III pp. 13 and 15 also support two common extensions, time to steady state and loading dose. Always carry units.",
+   "stem": "In a one-compartment model, drug X has a volume of distribution of 20 L and a half-life of 4 hours. Elimination follows first-order kinetics. Use 2 mg/L as the target plasma concentration.",
+   "history": {
+    "2015/16": "Related first-order question on the time to reach about 87% after successive halvings.",
+    "2016/17": "Half-life definition and calculations, first dose and loading dose.",
+    "2019/20": "Half-life, a 75% fall, plasma concentration and clearance.",
+    "2020/21": "Calculate concentration from dose, F and Vd.",
+    "2021/22": "Metoprolol half-life of four hours and time for a 75% fall.",
+    "2022/23": "Time to steady state and Vd from an IV dose and concentration.",
+    "2023/24": "Loading dose from Vd of 20 L and target concentration of 2 mg/L."
+   },
+   "parts": [
+    {
+     "ask": "Define plasma half-life and calculate how long a single dose takes to fall by 75% after distribution. Show your reasoning.",
+     "points": [
+      "Plasma half-life is the time required for plasma concentration to **decrease by 50%**.",
+      "A 75% fall leaves **25%** of the initial concentration.",
+      "100% → 50% → 25% takes **two half-lives**, so 2 × 4 = **8 hours**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics III · p. 16",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20III.pdf#page=16"
+      },
+      {
+       "label": "Pharmacokinetics III · p. 18",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20III.pdf#page=18"
+      }
+     ]
+    },
+    {
+     "ask": "Define apparent volume of distribution and calculate the IV loading dose from a zero starting concentration.",
+     "points": [
+      "**Vd** is the hypothetical volume that would contain the drug in the body at the measured plasma concentration.",
+      "Loading dose = **target concentration × Vd / F**.",
+      "For IV administration F = 1, so 2 mg/L × 20 L / 1 = **40 mg**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics III · p. 15",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20III.pdf#page=15"
+      },
+      {
+       "label": "Pharmacokinetics I · p. 7",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=7"
+      }
+     ]
+    },
+    {
+     "ask": "For the same target, calculate the theoretical oral loading dose if F = 0.8. Explain the difference.",
+     "points": [
+      "40 mg / 0.8 = **50 mg**.",
+      "Only **80%** reaches the systemic circulation unchanged, so the oral dose must be larger in this model."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics III · p. 15",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20III.pdf#page=15"
+      },
+      {
+       "label": "Pharmacokinetics I · p. 7",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=7"
+      }
+     ]
+    },
+    {
+     "ask": "In a separate experiment a constant infusion starts without a loading dose. Define steady state and estimate when it is approached.",
+     "points": [
+      "At steady state, **rate of input equals rate of elimination** and concentration is constant.",
+      "Near steady state takes **4–5 half-lives**, approximately **16–20 hours**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics III · p. 13",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20III.pdf#page=13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M2",
+   "title": "Carriage and Koch’s postulates",
+   "tier": 1,
+   "sio": "LU2 · pp. 14–15 · Bacteriology 3, 5 and Pathogenesis 1. Recognise common bacteria and interpret their association with disease.",
+   "why": "Koch’s postulates appear in both latest available written recalls. General Bacteriology lists nasal S. aureus, a useful example for explaining why carriage complicates the first postulate.",
+   "stem": "A patient with a skin lesion and a healthy classmate both carry Staphylococcus aureus. The classmate has a positive nasal result but no symptoms.",
+   "history": {
+    "2022/23": "Related clue of clustered Gram-positive organisms and skin disease.",
+    "2023/24": "S. aureus morphology and all four Koch criteria.",
+    "2025/26": "Koch criteria and a symptom-free student."
+   },
+   "subject": "Microbiology",
+   "parts": [
+    {
+     "ask": "State the four classical postulates as criteria for causation.",
+     "points": [
+      "**Consistent association** with disease and absence from healthy hosts.",
+      "**Isolation in pure culture** outside the host.",
+      "**Reproduction of the same disease** in a susceptible healthy host.",
+      "**Recovery of the same organism** from that affected host."
+     ],
+     "refs": [
+      {
+       "label": "General Bacteriology · p. 9",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/General%20Bacteriology%202025-26%20SFI.pdf#page=9"
+      }
+     ]
+    },
+    {
+     "ask": "Which criterion does healthy carriage challenge? Explain why detection alone is insufficient.",
+     "points": [
+      "The **first postulate** requires absence from healthy hosts.",
+      "S. aureus can be part of the **normal nasal flora**.",
+      "**Colonisation** can occur without disease, so detection alone cannot establish causation."
+     ],
+     "refs": [
+      {
+       "label": "General Bacteriology · p. 6",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/General%20Bacteriology%202025-26%20SFI.pdf#page=6"
+      },
+      {
+       "label": "General Bacteriology · p. 7",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/General%20Bacteriology%202025-26%20SFI.pdf#page=7"
+      },
+      {
+       "label": "General Bacteriology · p. 9",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/General%20Bacteriology%202025-26%20SFI.pdf#page=9"
+      }
+     ]
+    },
+    {
+     "ask": "Describe the Gram morphology and contrast the coagulase findings for S. aureus and S. epidermidis.",
+     "points": [
+      "**Gram-positive cocci**.",
+      "The cocci typically form **clusters**.",
+      "S. aureus is usually **coagulase positive** and S. epidermidis negative."
+     ],
+     "refs": [
+      {
+       "label": "Bacterial classification & identification · p. 45",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=45"
+      },
+      {
+       "label": "Microbiology revision · p. 35",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=35"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "title": "Binding and response curves",
+   "subject": "Pharmacology",
+   "tier": 1,
+   "sio": "Guide pp. 20–21, 24 · Pharmacodynamics I 6–7, II 2–3, 5 and adverse effects 7. Interpret Kd, EC₅₀, potency, efficacy and ED₅₀.",
+   "why": "The recurring task is to read the correct halfway point. Check the vertical axis first. The guide lists the objectives, but the pharmacodynamics slides were unavailable. Linked external readings support the answers.",
+   "stem": "In the same tissue, agonists A and B both reach 100 units of response from a zero baseline. A produces 50 units at 2 nM and B at 10 nM. In a separate equilibrium binding assay, A occupies half of a single class of independent receptors at a free concentration of 8 nM.",
+   "history": {
+    "2008/09": "Compare two drugs when the more potent drug has a smaller maximal response.",
+    "2009/10": "An older comparison lists EC50 and LD50 values for two drugs.",
+    "2014/15": "Affinity, potency and efficacy comparison and graph choice.",
+    "2017/18": "Estimate ED50 and distinguish agonist responses.",
+    "2018/19": "Read Kd and explain a rightward binding curve shift.",
+    "2020/21": "Distinguish the experiments used to find Kd and EC50.",
+    "2021/22": "Define and read Kd for metoprolol and interpret a curve after adding X.",
+    "2022/23": "Compare drug properties and explain a right shift.",
+    "2023/24": "Define and estimate EC50 from a figure.",
+    "2025/26": "Define ED50, relate it to potency and rank drugs from a graph."
+   },
+   "parts": [
+    {
+     "ask": "Define Kd in this model and give its value for A.",
+     "points": [
+      "The equilibrium dissociation constant corresponds here to the **free ligand concentration at 50% receptor occupancy**.",
+      "For A, **Kd = 8 nM**. Read occupancy on the binding curve."
+     ],
+     "refs": [
+      {
+       "label": "Guidebook · scope only · p. 20",
+       "url": "MDP10906/Student%20guidebook.pdf#page=20"
+      },
+      {
+       "label": "Supplement · receptor occupancy and response",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3116118/"
+      },
+      {
+       "label": "eLEAP · Pharmacodynamic I (login, PPTX)",
+       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404061"
+      },
+      {
+       "label": "eLEAP · Pharmacodynamic II (login, PPTX)",
+       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404062"
+      }
+     ]
+    },
+    {
+     "ask": "Define EC₅₀, give both values and compare potency and maximal efficacy.",
+     "points": [
+      "**EC₅₀** is the concentration producing half of that agonist’s maximal response.",
+      "At 50 response units, **A = 2 nM** and **B = 10 nM**.",
+      "**A is five times as potent** at this endpoint. It needs one fifth as much concentration for the same response.",
+      "Both produce **the same maximum of 100 units**, so their maximal efficacies in this tissue are equal."
+     ],
+     "refs": [
+      {
+       "label": "Guidebook · scope only · p. 20",
+       "url": "MDP10906/Student%20guidebook.pdf#page=20"
+      },
+      {
+       "label": "Supplement · receptor theory, Fig. 4",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10941088/"
+      },
+      {
+       "label": "eLEAP · Pharmacodynamic I (login, PPTX)",
+       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404061"
+      },
+      {
+       "label": "eLEAP · Pharmacodynamic II (login, PPTX)",
+       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404062"
+      }
+     ]
+    },
+    {
+     "ask": "Adding X gives a parallel rightward shift of A’s response curve with an unchanged maximum. Suggest a mechanism and explain both observations.",
+     "points": [
+      "X may be a **reversible competitive antagonist** at the same receptor site.",
+      "Competition means a higher A concentration is needed for the same response, so its **apparent EC₅₀ rises**.",
+      "Enough A can **outcompete X**, preserving the maximum."
+     ],
+     "refs": [
+      {
+       "label": "Guidebook · scope only · p. 21",
+       "url": "MDP10906/Student%20guidebook.pdf#page=21"
+      },
+      {
+       "label": "Supplement · competitive antagonism",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1884329/"
+      },
+      {
+       "label": "eLEAP · Pharmacodynamic I (login, PPTX)",
+       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404061"
+      },
+      {
+       "label": "eLEAP · Pharmacodynamic II (login, PPTX)",
+       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404062"
+      }
+     ]
+    },
+    {
+     "ask": "In a separate quantal population study, define the median effective dose, ED₅₀.",
+     "points": [
+      "It is the **dose** at which **50% of individuals** show the specified effect. Here the percentage counts responders."
+     ],
+     "refs": [
+      {
+       "label": "Guidebook · scope only · p. 24",
+       "url": "MDP10906/Student%20guidebook.pdf#page=24"
+      },
+      {
+       "label": "Supplement · median effective dose",
+       "url": "https://www.ncbi.nlm.nih.gov/books/NBK538269/"
+      },
+      {
+       "label": "eLEAP · Pharmacodynamic I (login, PPTX)",
+       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404061"
+      },
+      {
+       "label": "eLEAP · Pharmacodynamic II (login, PPTX)",
+       "url": "https://eleap.unimas.my/mod/resource/view.php?id=404062"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "title": "Adrenergic receptors and selective agonists",
+   "subject": "Pharmacology",
+   "tier": 1,
+   "sio": "Guide pp. 21, 23 · ANS 3 and adrenergic agonists 1–2, 4. Match effector organs and clinical uses to adrenoceptors.",
+   "why": "Adrenergic Agonists pp. 3, 17 and 24 match the recent drug list. Learn the organ → receptor and drug → receptor directions separately.",
+   "stem": "A tutor lists four sympathetic responses and four drugs. Use the predominant receptor at usual selective concentrations.",
+   "history": {
+    "2015/16": "Receptor for an increase in heart rate and a corresponding antagonist.",
+    "2017/18": "Selective alpha agonists and receptors for increased heart rate and bronchodilation.",
+    "2022/23": "Salbutamol receptor and airway effect in asthma.",
+    "2023/24": "A heart receptor case asked for a possible adrenergic drug from a graph.",
+    "2025/26": "Heart rate, vessel tone, bronchodilation, adrenaline uses and the clonidine, salbutamol and dobutamine targets."
+   },
+   "parts": [
+    {
+     "ask": "State the predominant adrenoceptor for increased heart rate, cutaneous vasoconstriction, bronchodilation and uterine relaxation, in that order.",
+     "points": [
+      "Heart rate rises through **β₁**.",
+      "Cutaneous vessels constrict through **α₁**.",
+      "Bronchioles dilate through **β₂**.",
+      "Uterine smooth muscle relaxes through **β₂**."
+     ],
+     "refs": [
+      {
+       "label": "Adrenergic Agonist pdf · p. 3",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=3"
+      }
+     ]
+    },
+    {
+     "ask": "Identify the main adrenoceptor activated by phenylephrine, clonidine, dobutamine and salbutamol respectively.",
+     "points": [
+      "Phenylephrine activates **α₁**.",
+      "Clonidine activates **α₂**.",
+      "Dobutamine acts predominantly at **β₁**.",
+      "Salbutamol activates **β₂**."
+     ],
+     "refs": [
+      {
+       "label": "Adrenergic Agonist pdf · p. 24",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=24"
+      },
+      {
+       "label": "Adrenergic Agonist pdf · p. 17",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=17"
+      }
+     ]
+    },
+    {
+     "ask": "Give two clinical uses of adrenaline from the lecture.",
+     "points": [
+      "**Anaphylaxis**, where vascular and bronchial effects are both useful.",
+      "**Prolongation of local anaesthesia** through reduced local blood flow."
+     ],
+     "refs": [
+      {
+       "label": "Adrenergic Agonist pdf · p. 8",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=8"
+      },
+      {
+       "label": "Adrenergic Agonist pdf · p. 9",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Adrenergic%20Agonist%20pdf.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "title": "Antimicrobials by molecular target",
+   "subject": "Pharmacology",
+   "tier": 1,
+   "sio": "Guide p. 22 · Antimicrobials I 3 and II 2, 5, 8–9. Compare drug classes by target, mechanism and toxicity.",
+   "why": "The macrolide case recurs with different histories. The lecture lists pneumonia and penicillin allergy together on p. 18. Pair each class with both a drug name and its target.",
+   "stem": "A student reviews a pneumonia vignette involving a macrolide after a history of penicillin allergy. The tutor asks how this class differs from aminoglycosides and fluoroquinolones.",
+   "history": {
+    "2010/11": "Aminoglycoside mechanism alongside beta-lactams.",
+    "2015/16": "Classes acting at 30S, 50S and DNA targets.",
+    "2017/18": "Name examples for 30S, 50S and nucleic acid inhibition.",
+    "2018/19": "Fluoroquinolone example, mechanism and adverse effects.",
+    "2020/21": "Macrolide in pneumonia, mechanism, effect on growth and adverse effects.",
+    "2023/24": "A rash after penicillin followed by a macrolide. Name the latter and describe its action.",
+    "2016/17": "Antimicrobial mechanisms and alternatives.",
+    "2021/22": "Related mechanism question on trimethoprim and sulfamethoxazole.",
+    "2019/20": "Pneumonia, antimicrobial mechanism and alternatives after adverse effects.",
+    "2022/23": "Related task on a cell-wall inhibitor and its mechanism.",
+    "2025/26": "Related task on antibiotic class and mechanism, including cell-wall inhibition."
+   },
+   "parts": [
+    {
+     "ask": "Name one macrolide. Describe its binding, the process inhibited and the usual effect on bacterial growth.",
+     "points": [
+      "**Azithromycin** is a macrolide. Erythromycin or clarithromycin also earns this mark.",
+      "It binds **reversibly to the 50S ribosomal subunit**.",
+      "This inhibits bacterial **protein synthesis**.",
+      "The usual effect is **bacteriostatic**, suppressing bacterial growth."
+     ],
+     "refs": [
+      {
+       "label": "Antimicrobial II (DEZ) · p. 15",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Antimicrobial%20II%20%28DEZ%29.pdf#page=15"
+      },
+      {
+       "label": "Antimicrobial II (DEZ) · p. 16",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Antimicrobial%20II%20%28DEZ%29.pdf#page=16"
+      }
+     ]
+    },
+    {
+     "ask": "Give one gastrointestinal and one cardiac adverse effect of macrolides.",
+     "points": [
+      "**Nausea** or diarrhoea.",
+      "**QT interval prolongation**."
+     ],
+     "refs": [
+      {
+       "label": "Antimicrobial II (DEZ) · p. 20",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Antimicrobial%20II%20%28DEZ%29.pdf#page=20"
+      }
+     ]
+    },
+    {
+     "ask": "Name an aminoglycoside and distinguish its action on translation from that of the macrolide.",
+     "points": [
+      "**Gentamicin** acts at the **30S** subunit.",
+      "It causes **misreading of mRNA**, incorporating incorrect amino acids into proteins."
+     ],
+     "refs": [
+      {
+       "label": "Antimicrobial II (DEZ) · p. 5",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Antimicrobial%20II%20%28DEZ%29.pdf#page=5"
+      },
+      {
+       "label": "Antimicrobial II (DEZ) · p. 6",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Antimicrobial%20II%20%28DEZ%29.pdf#page=6"
+      }
+     ]
+    },
+    {
+     "ask": "Name a fluoroquinolone and explain how it impairs DNA replication.",
+     "points": [
+      "**Ciprofloxacin** is a fluoroquinolone.",
+      "It targets **DNA gyrase and topoisomerase IV**, disrupting DNA topology and replication."
+     ],
+     "refs": [
+      {
+       "label": "Antimicrobial II (DEZ) · p. 10",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Antimicrobial%20II%20%28DEZ%29.pdf#page=10"
+      },
+      {
+       "label": "Antimicrobial II (DEZ) · p. 11",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Antimicrobial%20II%20%28DEZ%29.pdf#page=11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "title": "Draw the Plasmodium cycle",
+   "tier": 2,
+   "sio": "LU3 · p. 17 · Introduction 2 and Medical Parasitology I 1–3. Trace reproduction, entry and spread.",
+   "why": "Use the diagram on p. 49. The slide lists eleven labels across species. Remove the hypnozoite for knowlesi and do not confuse the form entering humans with the one taken up by the mosquito.",
+   "stem": "Draw a two-host cycle for Plasmodium knowlesi. Use arrows and short labels. A written sequence works for practice.",
+   "history": {
+    "2010/11": "Draw and label the cycle, define hypnozoite.",
+    "2015/16": "Erythrocytic stages across species.",
+    "2016/17": "Malaria cycle type and hosts.",
+    "2019/20": "Name stages of Plasmodium.",
+    "2020/21": "Ten stages in a monkey-associated case.",
+    "2021/22": "Blood-stage morphology.",
+    "2022/23": "Developmental stages and liver dormancy.",
+    "2023/24": "Erythrocytic stages.",
+    "2025/26": "Three forms in the film."
+   },
+   "subject": "Parasitology",
+   "parts": [
+    {
+     "ask": "Trace inoculation through the first red-cell invasion.",
+     "points": [
+      "An infected female Anopheles inoculates **sporozoites**.",
+      "In liver cells these develop into **hepatic schizonts**.",
+      "Released **merozoites** invade erythrocytes."
+     ],
+     "refs": [
+      {
+       "label": "Medical Parasitology I & II · p. 11",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=11"
+      },
+      {
+       "label": "Medical Parasitology I & II · p. 20",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=20"
+      },
+      {
+       "label": "Introduction to Medical Parasitology · p. 49",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=49"
+      }
+     ]
+    },
+    {
+     "ask": "Show the repeating blood cycle and the branch taken up during a blood meal.",
+     "points": [
+      "The early ring develops into a **trophozoite**.",
+      "The erythrocytic **schizont** releases merozoites that invade further red cells.",
+      "Some parasites become **gametocytes**, taken up in a mosquito blood meal."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Medical Parasitology · p. 49",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=49"
+      }
+     ]
+    },
+    {
+     "ask": "Complete the mosquito phase.",
+     "points": [
+      "**Gametes** form and fuse to produce a zygote.",
+      "The zygote develops into an **ookinete**, then an oocyst.",
+      "The **oocyst** produces sporozoites that reach the salivary glands."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Medical Parasitology · p. 49",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=49"
+      }
+     ]
+    },
+    {
+     "ask": "Which additional hepatic stage belongs to vivax and ovale in the lecture diagram?",
+     "points": [
+      "The dormant **hypnozoite** is absent in P. knowlesi."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Medical Parasitology · p. 49",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=49"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P4",
+   "title": "Skin repair · the diabetic foot ulcer",
+   "subject": "Pathology",
+   "tier": 2,
+   "sio": "LU1 · p. 12 · 6.2 and 6.4–6.6 · Describe granulation tissue, distinguish healing by intention and explain delays.",
+   "why": "The repeated tasks are to justify the type of healing, label granulation tissue and explain poor repair. The lecture pairs a clean incision with a diabetic ulcer. A separate recalled nail wound mentions poor healing without explicitly asking for its causes.",
+   "stem": "A man with poorly controlled diabetes has a 3 cm plantar ulcer with separated edges, a pink granular base and surrounding infection. Doppler examination shows reduced arterial flow.",
+   "history": {
+    "2008/09": "Primary healing sequence and modifying factors.",
+    "2009/10": "Related question on factors governing regeneration.",
+    "2014/15": "Gaping wound, labelled granulation tissue, delays and incision comparison.",
+    "2015/16": "Surgical wound, intention, stages and factors.",
+    "2016/17": "Intention, sequence, granulation tissue and factors.",
+    "2018/19": "Pus, pink tissue, healing type, factors and complications.",
+    "2020/21": "Healing mechanism and four delaying factors.",
+    "2021/22": "Diabetic thumb wound, intention and six healing factors."
+   },
+   "parts": [
+    {
+     "ask": "State the mode of healing and justify it. Compare contraction with a clean sutured incision.",
+     "points": [
+      "**Secondary intention** is expected.",
+      "Substantial **tissue loss** leaves widely separated edges. A clean sutured incision has apposed edges and heals by primary intention.",
+      "**Myofibroblasts** produce prominent contraction in secondary healing. Primary healing requires little contraction."
+     ],
+     "refs": [
+      {
+       "label": "Healing and Repair case study student · p. 8",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Healing%20and%20Repair_case%20study_student_2026-2027.pdf#page=8"
+      },
+      {
+       "label": "Healing Repair and Regeneration · p. 40",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Healing_Repair%20and%20Regeneration_2026-2027_Robbins%2011th%20Edn.pdf#page=40"
+      }
+     ]
+    },
+    {
+     "ask": "Identify the pink tissue. Sketch it and label three characteristic microscopic components.",
+     "points": [
+      "**Granulation tissue** fills the defect.",
+      "Draw and label numerous new **thin-walled capillaries**.",
+      "Label **proliferating fibroblasts** between the vessels.",
+      "Label the **loose extracellular matrix** around them. Scattered macrophages may also be seen."
+     ],
+     "refs": [
+      {
+       "label": "Healing Repair and Regeneration · p. 25",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Healing_Repair%20and%20Regeneration_2026-2027_Robbins%2011th%20Edn.pdf#page=25"
+      },
+      {
+       "label": "Healing Repair and Regeneration · p. 26",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Healing_Repair%20and%20Regeneration_2026-2027_Robbins%2011th%20Edn.pdf#page=26"
+      }
+     ]
+    },
+    {
+     "ask": "Explain three reasons for delayed repair in this man.",
+     "points": [
+      "**Diabetes** impairs immune function and predisposes to infection.",
+      "**Infection** prolongs inflammation and increases tissue damage.",
+      "**Poor perfusion** reduces oxygen and nutrient delivery to the wound."
+     ],
+     "refs": [
+      {
+       "label": "Healing and Repair case study student · p. 9",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Healing%20and%20Repair_case%20study_student_2026-2027.pdf#page=9"
+      },
+      {
+       "label": "Healing Repair and Regeneration · p. 43",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Healing_Repair%20and%20Regeneration_2026-2027_Robbins%2011th%20Edn.pdf#page=43"
+      },
+      {
+       "label": "Healing Repair and Regeneration · p. 44",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Healing_Repair%20and%20Regeneration_2026-2027_Robbins%2011th%20Edn.pdf#page=44"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D6",
+   "title": "Oral bioavailability and first pass",
+   "subject": "Pharmacology",
+   "tier": 2,
+   "sio": "Guide p. 19 · PK I 1–5. Explain absorption, first pass and the factors that alter oral bioavailability.",
+   "why": "Several cohorts linked dosage form to systemic exposure. The sublingual example and the quinolone–milk interaction come directly from PK I, pp. 9–10.",
+   "stem": "Two formulations deliver the same amount of a hypothetical drug. After route A, the plasma concentration is highest immediately after administration. After route B, it rises slowly to a lower peak. One route is an IV bolus and the other is an oral tablet.",
+   "history": {
+    "2014/15": "Define bioavailability, list factors and explain first-pass extraction.",
+    "2015/16": "Factors affecting gastrointestinal absorption.",
+    "2018/19": "Define bioavailability and describe biotransformation outcomes.",
+    "2020/21": "Compare two concentration–time curves, dosage forms and oral F.",
+    "2022/23": "Bioavailability definition alongside a Vd problem.",
+    "2023/24": "Identify a route from a plasma concentration plot and justify it.",
+    "2025/26": "First-pass handling of swallowed salbutamol and systemic effects."
+   },
+   "parts": [
+    {
+     "ask": "Identify A and B. Explain the different times to peak concentration.",
+     "points": [
+      "**A is the IV bolus**. Drug enters systemic blood directly, without an absorption phase.",
+      "**B is the oral tablet**. Gastrointestinal absorption takes time, so its peak is delayed."
+     ],
+     "refs": [
+      {
+       "label": "Dosage Form and Routes of Administration · p. 34",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Dosage%20Form%20and%20Routes%20of%20Administration.pdf#page=34"
+      },
+      {
+       "label": "Pharmacokinetics I · p. 5",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=5"
+      },
+      {
+       "label": "Pharmacokinetics I · p. 7",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=7"
+      },
+      {
+       "label": "Pharmacokinetics III · p. 14",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20III.pdf#page=14"
+      }
+     ]
+    },
+    {
+     "ask": "Define bioavailability. Explain why even complete intestinal absorption does not guarantee F = 1.",
+     "points": [
+      "**F** is the fraction of the administered dose reaching systemic circulation **unchanged**.",
+      "Drug absorbed into **portal blood** passes through the liver before the systemic circulation.",
+      "**First-pass metabolism** may remove some parent drug, reducing F despite complete absorption."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics I · p. 6",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=6"
+      },
+      {
+       "label": "Pharmacokinetics I · p. 7",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=7"
+      }
+     ]
+    },
+    {
+     "ask": "Give three factors affecting oral absorption. State the direction of each effect using a lecture example.",
+     "points": [
+      "Reduced **gut blood flow**, as in shock, can reduce absorption.",
+      "**Faster gastric emptying** brings drug to the large absorptive surface of the small intestine sooner, often speeding absorption.",
+      "**Chelation** of susceptible quinolones by calcium in milk reduces absorption."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics I · p. 9",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=9"
+      },
+      {
+       "label": "Pharmacokinetics I · p. 10",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=10"
+      }
+     ]
+    },
+    {
+     "ask": "Name a tablet modification that largely bypasses hepatic first pass when absorbed through the oral mucosa. Give the lecture example.",
+     "points": [
+      "A **sublingual tablet**, absorbed through the richly perfused mucosa under the tongue.",
+      "**Nitroglycerin** is the lecture example."
+     ],
+     "refs": [
+      {
+       "label": "Dosage Form and Routes of Administration · p. 10",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Dosage%20Form%20and%20Routes%20of%20Administration.pdf#page=10"
+      },
+      {
+       "label": "Dosage Form and Routes of Administration · p. 11",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Dosage%20Form%20and%20Routes%20of%20Administration.pdf#page=11"
+      },
+      {
+       "label": "Pharmacokinetics I · p. 9",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20I.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V2",
+   "title": "Respiratory virus and serology",
+   "tier": 2,
+   "sio": "LU2 · pp. 14–16 · Virology 2, 8 and Viral diagnostics 3–4. Distinguish viral structures, nucleic acid and antibody evidence.",
+   "why": "The recall sequence moves from influenza to SARS-CoV-2. Pair the result with the question it can actually answer.",
+   "stem": "Several passengers develop respiratory symptoms. One has a positive SARS-CoV-2 RNA result and serum IgG against S protein. The laboratory is asked whether a new variant is involved.",
+   "history": {
+    "2014/15": "Virus structure, replication and detection.",
+    "2017/18": "Influenza diagnostic test and principle.",
+    "2018/19": "Influenza RNA, specimen and method.",
+    "2019/20": "Related rabies serology versus molecular testing.",
+    "2021/22": "Flight cluster, RNA, variant identification and viral structures.",
+    "2022/23": "S and N proteins, vaccination and antibody results."
+   },
+   "subject": "Microbiology",
+   "parts": [
+    {
+     "ask": "Give a plausible transmission route and one relevant shedding material.",
+     "points": [
+      "**Respiratory droplets or aerosols** in shared air.",
+      "**Respiratory secretions** can contain the virus."
+     ],
+     "refs": [
+      {
+       "label": "Virology · p. 11",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=11"
+      },
+      {
+       "label": "Virology · p. 12",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=12"
+      }
+     ]
+    },
+    {
+     "ask": "Expand S and N and give one function for each.",
+     "points": [
+      "S is **spike** protein.",
+      "It mediates **binding to host-cell receptors**.",
+      "N is **nucleocapsid** protein.",
+      "It helps **package the RNA genome**."
+     ],
+     "refs": [
+      {
+       "label": "Virology · p. 4",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=4"
+      },
+      {
+       "label": "Virology · p. 5",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=5"
+      }
+     ]
+    },
+    {
+     "ask": "Name a method for RNA detection and one for variant identification. Explain two limits of interpreting the results in this stem.",
+     "points": [
+      "**RT-PCR** detects viral RNA after reverse transcription.",
+      "**Genome sequencing** can identify a variant.",
+      "A positive PCR alone does not prove **infectivity**.",
+      "Anti-S IgG indicates an **immune response**, which can follow vaccination or infection. It does not by itself date infection."
+     ],
+     "refs": [
+      {
+       "label": "Virology · p. 14",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=14"
+      },
+      {
+       "label": "Virology · p. 12",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=12"
+      },
+      {
+       "label": "Laboratory diagnosis of viral infections TCS · p. 13",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Laboratory%20diagnosis%20of%20viral%20infections%20TCS%202026-27.pdf#page=13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "title": "Smoking · metaplasia, dysplasia and spread",
+   "subject": "Pathology",
+   "tier": 2,
+   "sio": "LU1 · pp. 11, 13 · 1.1 and 8.1–8.3 · Explain cellular adaptation, disordered growth and malignant behaviour.",
+   "why": "The bronchial biopsy appears in the adaptation cases. An older lung tumour recall combines metaplasia, dysplasia and spread. Later recalls separate the definitions from the comparison questions.",
+   "stem": "In a long-term smoker, mature stratified squamous cells replace the usual ciliated columnar lining of a bronchus. Another biopsy shows epithelial disorganisation and variable nuclear size. An adjacent invasive carcinoma is also present.",
+   "history": {
+    "2008/09": "Dysplastic polyps versus carcinoma and routes of spread.",
+    "2015/16": "Lung tumour with metaplasia, dysplasia and metastatic routes.",
+    "2018/19": "Related task on three pathways of metastasis.",
+    "2021/22": "Related task on three pathways with examples.",
+    "2022/23": "Metaplasia, mechanism and example.",
+    "2023/24": "Dysplasia compared with benign neoplasia."
+   },
+   "parts": [
+    {
+     "ask": "Name and define the first change. Explain its cellular mechanism.",
+     "points": [
+      "**Squamous metaplasia** of bronchial epithelium.",
+      "It is the **reversible replacement** of one differentiated cell type by another.",
+      "**Reprogramming of epithelial stem cells** changes the differentiation of their progeny."
+     ],
+     "refs": [
+      {
+       "label": "case based study for cellular adaptation and reversible cell injury for student · p. 7",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/case%20based%20study%20for%20cellular%20adaptation%20and%20reversible%20cell%20injury%20for%20student%202025.pdf#page=7"
+      },
+      {
+       "label": "Cellular Adaptation · p. 17",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Cellular%20Adaptation%202025%20notes%20for%20student.pdf#page=17"
+      },
+      {
+       "label": "Cellular Adaptation · p. 18",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Cellular%20Adaptation%202025%20notes%20for%20student.pdf#page=18"
+      }
+     ]
+    },
+    {
+     "ask": "Name the second epithelial change. Give two microscopic features and state whether progression to malignancy is inevitable.",
+     "points": [
+      "**Dysplasia** is disordered epithelial growth.",
+      "There is **loss of architectural organisation**.",
+      "Loss of cellular uniformity produces **pleomorphism**. Mitoses may occur above the basal layer.",
+      "Progression is **not inevitable**. Low-grade changes can regress."
+     ],
+     "refs": [
+      {
+       "label": "Lecture notes Neoplasia · p. 41",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=41"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 42",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=42"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 43",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=43"
+      }
+     ]
+    },
+    {
+     "ask": "Describe three pathways of metastatic spread, giving one example of each.",
+     "points": [
+      "**Lymphatic** spread carries carcinoma cells into regional lymph nodes, as in breast carcinoma spreading to axillary nodes.",
+      "**Haematogenous** spread carries cells via blood, as in colorectal carcinoma reaching the liver through the portal circulation.",
+      "**Seeding** deposits exfoliated cells on a cavity surface, as when peripheral lung carcinoma implants on the pleura."
+     ],
+     "refs": [
+      {
+       "label": "Lecture notes Neoplasia · p. 28",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=28"
+      },
+      {
+       "label": "Case discussion neoplasia year 1 lecture · p. 9",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Case%20discussion%20neoplasia%20year%201%20lecture.pdf#page=9"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 29",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=29"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 69",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=69"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 30",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P6",
+   "title": "Carcinogenesis · MYC, p53 and RB",
+   "subject": "Pathology",
+   "tier": 2,
+   "sio": "LU1 · p. 14 · 11.1–11.3 · Explain oncogene activation, tumour suppressor genes and cell-cycle control.",
+   "why": "Several recalls ask for a chromosome diagram or a consequence of mutation. Only the earlier MYC prompt identifies this particular gene clearly. Use the current lecture’s chromosome 8 and 14 example to rehearse the diagram.",
+   "stem": "One tumour overexpresses c-MYC after a chromosomal rearrangement. A second tumour has lost functional p53 and RB proteins.",
+   "history": {
+    "2008/09": "p53 and carcinogenesis in colorectal cancer.",
+    "2009/10": "Retinoblastoma, RB mutations and tumour suppressor genes.",
+    "2019/20": "Diagram explaining excess c-MYC and a separate fusion gene.",
+    "2020/21": "Interpret two chromosomal translocation diagrams. Genes unspecified in the text.",
+    "2021/22": "p53 mutation consequences and protein function.",
+    "2023/24": "Complete a translocation figure and describe its outcome. Gene unspecified in the text."
+   },
+   "parts": [
+    {
+     "ask": "Distinguish the changes that convert a proto-oncogene and a tumour suppressor gene into drivers of cancer.",
+     "points": [
+      "**Activation** converts a proto-oncogene into an oncogene, increasing growth or survival signals.",
+      "**Inactivation** of a tumour suppressor gene removes normal control of proliferation, DNA repair or cell death."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Cancer · p. 20",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=20"
+      },
+      {
+       "label": "Introduction to Cancer · p. 42",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=42"
+      },
+      {
+       "label": "Introduction to Cancer · p. 47",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=47"
+      }
+     ]
+    },
+    {
+     "ask": "Sketch the MYC rearrangement using chromosome numbers. Explain its effect and name a different mechanism of proto-oncogene activation with one example.",
+     "points": [
+      "Label **MYC on chromosome 8** and the immunoglobulin heavy chain locus, IgH, on chromosome 14.",
+      "Show **t(8;14)** bringing MYC under IgH regulatory influence, causing excessive expression of this transcription factor.",
+      "Another mechanism is **gene amplification**, such as N-MYC amplification in neuroblastoma."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Cancer · p. 37",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=37"
+      },
+      {
+       "label": "Introduction to Cancer · p. 41",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=41"
+      },
+      {
+       "label": "Introduction to Cancer · p. 38",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=38"
+      }
+     ]
+    },
+    {
+     "ask": "Explain how normal p53 responds to DNA damage and how loss of p53 favours cancer.",
+     "points": [
+      "**p53** responds to genomic damage by arresting the cell cycle and initiating repair.",
+      "If damage is irreparable, it promotes **apoptosis**.",
+      "Loss of p53 allows cells with **unrepaired damage** to survive and continue dividing."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Cancer · p. 62",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=62"
+      },
+      {
+       "label": "Introduction to Cancer · p. 70",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=70"
+      },
+      {
+       "label": "Introduction to Cancer · p. 71",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=71"
+      }
+     ]
+    },
+    {
+     "ask": "Explain the role of RB at the G1/S checkpoint and the effect of losing RB.",
+     "points": [
+      "Functional **RB binds E2F1**, preventing it from promoting entry into S phase.",
+      "RB loss frees **E2F1**, removing a restraint on the G1 to S transition."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Cancer · p. 63",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Introduction%20to%20Cancer.pdf#page=63"
+      },
+      {
+       "label": "Lecture notes Neoplasia · p. 37",
+       "url": "MDP10906/Week%203%20-%20Pharmacology%20III%20and%20Epidemiology/Lecture%20notes%20Neoplasia%202026.pdf#page=37"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "title": "Pneumonia and Gram staining",
+   "tier": 2,
+   "sio": "LU2 · pp. 14–16 · Bacteriology 2, 3, 5 and Basic laboratory 2. Explain the Gram reaction and interpret morphology.",
+   "why": "Childhood pneumonia appears twice with morphology and predicted findings. Practise the exception as well as the standard colour contrast.",
+   "stem": "A child with pneumonia has encapsulated Gram-positive diplococci in a respiratory specimen. A second case is attributed to Mycoplasma pneumoniae.",
+   "history": {
+    "2008/09": "Pneumococcus, haemolysis and Gram reaction.",
+    "2010/11": "Pneumococcal respiratory microbiology.",
+    "2017/18": "Childhood pneumonia, morphology and expected results.",
+    "2021/22": "Pneumonia with atypical Gram reactions and wall comparison.",
+    "2025/26": "Related contrast of cell walls in a dental case."
+   },
+   "subject": "Microbiology",
+   "parts": [
+    {
+     "ask": "Identify the likely organism in the first case. Give its haemolysis pattern and usual optochin result.",
+     "points": [
+      "**Streptococcus pneumoniae**.",
+      "**Alpha-haemolytic**.",
+      "Usually **optochin sensitive**."
+     ],
+     "refs": [
+      {
+       "label": "Bacterial classification & identification · p. 21",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=21"
+      },
+      {
+       "label": "Bacterial classification & identification · p. 23",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=23"
+      }
+     ]
+    },
+    {
+     "ask": "Explain why this organism appears purple and a typical Gram-negative bacillus appears pink.",
+     "points": [
+      "Crystal violet and iodine form a **dye complex**.",
+      "Thick Gram-positive **peptidoglycan** retains the complex during decolourisation.",
+      "The thin Gram-negative layer loses the complex during **decolourisation**.",
+      "The decolourised cells take up **safranin** and appear pink or red."
+     ],
+     "refs": [
+      {
+       "label": "Bacterial classification & identification · p. 6",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=6"
+      }
+     ]
+    },
+    {
+     "ask": "Explain the atypical Gram result for Mycoplasma and predict the effect of a drug targeting peptidoglycan cross-linking.",
+     "points": [
+      "Mycoplasma **lacks a rigid cell wall**.",
+      "It lacks the peptidoglycan required for a typical **Gram reaction**.",
+      "A cross-linking inhibitor has **no wall target** here."
+     ],
+     "refs": [
+      {
+       "label": "Bacterial classification & identification · p. 42",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=42"
+      },
+      {
+       "label": "Bacterial classification & identification · p. 6",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Bacterial%20classification%20%26%20identification%202025-26%20SFI.pdf#page=6"
+      },
+      {
+       "label": "Microbiology revision · p. 53",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=53"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P7",
+   "title": "Pus formation · phagocytosis and outcomes",
+   "subject": "Pathology",
+   "tier": 2,
+   "sio": "LU1 · p. 11 · 3.3–3.4 · Describe cellular events and morphological features of acute inflammation.",
+   "why": "The cat-bite tutorial asks how phagocytes eliminate bacteria and what happens next. The thorn injury recall focuses on pus. The more recent puncture question specifies three possible outcomes.",
+   "stem": "A tender thigh swelling discharges thick pus. The laboratory reports Staphylococcus aureus.",
+   "history": {
+    "2014/15": "Staphylococcal thigh swelling, cellular killing and outcomes.",
+    "2016/17": "Cellular events and possible outcomes.",
+    "2019/20": "Main cell and events leading to pus after a thorn injury.",
+    "2023/24": "Main events and three outcomes after puncture.",
+    "2018/19": "Gardening injury, phagocytosis, clearance and two outcomes."
+   },
+   "parts": [
+    {
+     "ask": "Name the morphological pattern and describe what the discharge contains.",
+     "points": [
+      "**Purulent or suppurative inflammation** is typical of pyogenic bacteria.",
+      "Pus consists of **neutrophils**, necrotic cell debris and oedema fluid."
+     ],
+     "refs": [
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 91",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=91"
+      }
+     ]
+    },
+    {
+     "ask": "Describe phagocytosis from recognition to killing. Give one opsonin and both an oxygen-dependent and an oxygen-independent mechanism.",
+     "points": [
+      "**Opsonisation** with IgG or C3b enhances recognition and attachment to phagocyte receptors.",
+      "The membrane surrounds the bacterium, enclosing it within a **phagosome**.",
+      "Fusion with a lysosome forms a **phagolysosome**.",
+      "Oxygen-dependent killing uses **reactive oxygen species** and the myeloperoxidase system.",
+      "Oxygen-independent destruction uses **lysosomal enzymes**."
+     ],
+     "refs": [
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 51",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=51"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 52",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=52"
+      },
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 53",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=53"
+      }
+     ]
+    },
+    {
+     "ask": "State three possible outcomes of acute inflammation and give one condition favouring each.",
+     "points": [
+      "**Complete resolution** follows brief, mild injury in tissue capable of regeneration.",
+      "**Healing by fibrosis** follows extensive destruction or damage to tissue unable to regenerate.",
+      "**Chronic inflammation** develops if the injurious agent persists."
+     ],
+     "refs": [
+      {
+       "label": "Acute Inflammation Note Robbins 11th Edn · p. 95",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Acute%20Inflammation_Note_Robbins%2011th%20Edn_26-27.pdf#page=95"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V1",
+   "title": "Infant diarrhoea and viral antigen",
+   "tier": 2,
+   "sio": "LU2 · pp. 14–16 · Virology 1, 4, 8 and Viral diagnostics 3, 6. Link shedding to specimen choice and antigen detection.",
+   "why": "Two recalls describe almost the same dehydrated child. The 2020/21 version names rotavirus. The later version refers to an image, so this stem adds a genome clue.",
+   "stem": "A one-year-old is dehydrated after severe watery diarrhoea. Bacterial studies are negative. An antigen test identifies a virus with a segmented double-stranded RNA genome.",
+   "history": {
+    "2020/21": "Infant diarrhoea with positive rotavirus immunoassay, specimen and transmission.",
+    "2023/24": "Infant diarrhoea, image, immunoassays, antibiotic rationale and transmission."
+   },
+   "subject": "Microbiology",
+   "parts": [
+    {
+     "ask": "Identify the virus. Give the preferred specimen with a reason and the usual transmission route.",
+     "points": [
+      "**Rotavirus** fits the segmented dsRNA clue.",
+      "Select **stool**.",
+      "Virus is **shed in faeces** during intestinal infection.",
+      "The route is **faecal–oral**, including contaminated hands."
+     ],
+     "refs": [
+      {
+       "label": "Microbiology revision · p. 11",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=11"
+      },
+      {
+       "label": "Virology · p. 12",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=12"
+      },
+      {
+       "label": "Virology · p. 11",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=11"
+      }
+     ]
+    },
+    {
+     "ask": "Explain why a penicillin would not act on this virus. State two more features distinguishing viruses from bacteria.",
+     "points": [
+      "Virions lack **peptidoglycan**, the structure targeted by penicillins.",
+      "Viruses are **acellular** and lack their own ribosomes.",
+      "New virions **assemble within living cells** rather than dividing by binary fission."
+     ],
+     "refs": [
+      {
+       "label": "Virology · p. 2",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Virology%202026%20-%20TCS.pdf#page=2"
+      },
+      {
+       "label": "Microbiology revision · p. 53",
+       "url": "MDP10906/Week%207%20-%20Pharmacology%20IV%20and%20Revision/Microbiology%20revision%202025-26%20SFI.pdf#page=53"
+      }
+     ]
+    },
+    {
+     "ask": "Explain the principle of a sandwich ELISA for viral antigen.",
+     "points": [
+      "An immobilised **capture antibody** binds the antigen in the specimen.",
+      "A second **enzyme-labelled antibody** binds captured antigen.",
+      "After unbound material is removed, enzyme and substrate produce **colour** evaluated against the assay cut-off."
+     ],
+     "refs": [
+      {
+       "label": "Laboratory diagnosis of viral infections TCS · p. 13",
+       "url": "MDP10906/Week%205%20-%20Medical%20Microbiology%20II/Laboratory%20diagnosis%20of%20viral%20infections%20TCS%202026-27.pdf#page=13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "title": "Ischaemia · from ATP depletion to necrosis",
+   "subject": "Pathology",
+   "tier": 2,
+   "sio": "LU1 · p. 11 · 1.2–1.3 and 2.1–2.2 · Explain reversible injury and irreversible damage, then identify the necrosis pattern.",
+   "why": "The latest recall directly links hypoxia to irreversible injury. The lecture’s myocardial example lets you connect that sequence to a tissue pattern and a blood marker. This is a recent signal with limited repetition.",
+   "stem": "A coronary artery becomes occluded. Early cardiomyocyte swelling progresses to irreversible injury and release of intracellular proteins.",
+   "history": {
+    "2025/26": "Explain how hypoxia produces irreversible cell injury."
+   },
+   "parts": [
+    {
+     "ask": "Distinguish ischaemia from hypoxia. Explain why the former injures cells faster.",
+     "points": [
+      "**Hypoxia** means reduced oxygen availability.",
+      "**Ischaemia** means reduced blood supply. It limits nutrients as well as oxygen, accelerating injury."
+     ],
+     "refs": [
+      {
+       "label": "Cellular Adaptation · p. 22",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Cellular%20Adaptation%202025%20notes%20for%20student.pdf#page=22"
+      }
+     ]
+    },
+    {
+     "ask": "Explain the early swelling and fall in intracellular pH.",
+     "points": [
+      "Reduced oxygen decreases mitochondrial **oxidative phosphorylation** and ATP synthesis.",
+      "ATP-dependent **ion pumps fail**, so sodium and water accumulate and the cell swells.",
+      "Increased **anaerobic glycolysis** causes lactate accumulation and lowers intracellular pH."
+     ],
+     "refs": [
+      {
+       "label": "Cellular Adaptation · p. 35",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Cellular%20Adaptation%202025%20notes%20for%20student.pdf#page=35"
+      },
+      {
+       "label": "Cellular Adaptation · p. 36",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Cellular%20Adaptation%202025%20notes%20for%20student.pdf#page=36"
+      }
+     ]
+    },
+    {
+     "ask": "Explain how persistent injury becomes irreversible. Name one cardiac protein released.",
+     "points": [
+      "Severe membrane damage permits massive **Ca²⁺ influx**. Activated phospholipases worsen membrane damage.",
+      "**Mitochondrial failure** prevents recovery of ATP production. Lysosomal membrane disruption releases digestive enzymes that promote necrosis.",
+      "Loss of plasma membrane integrity releases **cardiac troponin I** into blood."
+     ],
+     "refs": [
+      {
+       "label": "Cellular Adaptation · p. 37",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Cellular%20Adaptation%202025%20notes%20for%20student.pdf#page=37"
+      },
+      {
+       "label": "Cellular Adaptation · p. 40",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Cellular%20Adaptation%202025%20notes%20for%20student.pdf#page=40"
+      },
+      {
+       "label": "Cellular Adaptation · p. 43",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Cellular%20Adaptation%202025%20notes%20for%20student.pdf#page=43"
+      },
+      {
+       "label": "Irreversible cell injury notes for student · p. 6",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=6"
+      }
+     ]
+    },
+    {
+     "ask": "Identify the expected pattern of myocardial necrosis and account for preservation of tissue outlines early on.",
+     "points": [
+      "**Coagulative necrosis** follows myocardial infarction.",
+      "**Protein denaturation** inactivates degradative enzymes and initially preserves tissue architecture."
+     ],
+     "refs": [
+      {
+       "label": "Irreversible cell injury notes for student · p. 15",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T4",
+   "title": "Lymphatic disease and host roles",
+   "tier": 3,
+   "sio": "LU3 · pp. 17–18 · Introduction 1, 4 and Parasitology I–II. Distinguish reservoir, route and effects.",
+   "why": "Brugia malayi appears beside P. knowlesi on the monkey reservoir slide. The older filariasis recall makes this a useful alternative when the stem specifies a helminth.",
+   "stem": "A teaching diagram shows a monkey reservoir and a mosquito. The human has chronic limb enlargement attributed to a lymphatic nematode. Compare this example with zoonotic malaria.",
+   "history": {
+    "2009/10": "Brugia malayi, vector and lymphatic filariasis.",
+    "2016/17": "Parasites associated with lymphatic inflammation.",
+    "2017/18": "Zoonotic host diagram and vector control.",
+    "2018/19": "Monkey diagram with both a helminth and a protozoan."
+   },
+   "subject": "Parasitology",
+   "parts": [
+    {
+     "ask": "Name the helminth and compare it with the protozoan from the same reservoir slide.",
+     "points": [
+      "**Brugia malayi** is the nematode.",
+      "**Plasmodium knowlesi** is the protozoan.",
+      "Monkeys can be **reservoir hosts** for both, maintaining infection independently of humans."
+     ],
+     "refs": [
+      {
+       "label": "Introduction to Medical Parasitology · p. 38",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=38"
+      },
+      {
+       "label": "Introduction to Medical Parasitology · p. 37",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=37"
+      },
+      {
+       "label": "Introduction to Medical Parasitology · p. 24",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=24"
+      },
+      {
+       "label": "Introduction to Medical Parasitology · p. 20",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Introduction%20to%20Medical%20Parasitology.pdf#page=20"
+      }
+     ]
+    },
+    {
+     "ask": "Contrast the destinations in humans after vector inoculation.",
+     "points": [
+      "Filarial parasites enter the **lymphatic vessels**.",
+      "They can reach **lymph nodes**.",
+      "Malaria parasites first develop in the **liver**, then invade red cells."
+     ],
+     "refs": [
+      {
+       "label": "Medical Parasitology I & II · p. 20",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=20"
+      }
+     ]
+    },
+    {
+     "ask": "Explain the severe limb manifestation and give two other clinical associations of B. malayi.",
+     "points": [
+      "Obstruction impairs **lymphatic drainage**.",
+      "Chronic swelling can progress to **elephantiasis**.",
+      "**Eosinophilia** may occur.",
+      "**Fever** may occur."
+     ],
+     "refs": [
+      {
+       "label": "Medical Parasitology I & II · p. 31",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=31"
+      },
+      {
+       "label": "Medical Parasitology I & II · p. 28",
+       "url": "MDP10906/Week%206%20-%20Medical%20Parasitology%20and%20Entomology/Lecture-%20Medical%20Parasitology%20I%20%26%20II.pdf#page=28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D7",
+   "title": "Cholinergic drugs in myasthenia gravis",
+   "subject": "Pharmacology",
+   "tier": 3,
+   "sio": "Guide p. 21 · Cholinergic agonists 1–4. Distinguish direct receptor activation from cholinesterase inhibition and explain clinical uses.",
+   "why": "Older papers pair myasthenia gravis with acetylcholinesterase inhibition. Less recent support makes this a useful backup after adrenergic drugs.",
+   "stem": "A patient with myasthenia gravis has fatigable skeletal muscle weakness. The lecturer contrasts pyridostigmine with pilocarpine.",
+   "history": {
+    "2015/16": "Myasthenia gravis drug and mechanism.",
+    "2016/17": "Drugs prolonging acetylcholine action, acetylcholinesterase inhibition and mechanisms.",
+    "2019/20": "Myasthenia gravis vignette with a named acetylcholinesterase inhibitor and its mechanism."
+   },
+   "parts": [
+    {
+     "ask": "Classify pyridostigmine by mode of action. Name another drug of this type used in myasthenia gravis.",
+     "points": [
+      "It is an **indirect-acting cholinomimetic**.",
+      "It is a **reversible acetylcholinesterase inhibitor**.",
+      "**Neostigmine** is another example."
+     ],
+     "refs": [
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 9",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=9"
+      },
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 12",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=12"
+      },
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 13",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=13"
+      }
+     ]
+    },
+    {
+     "ask": "Explain how this drug improves skeletal muscle contraction. Include the receptor subtype and channel involved.",
+     "points": [
+      "Inhibition of the enzyme **slows acetylcholine breakdown**.",
+      "More **acetylcholine remains in the synaptic cleft** at the neuromuscular junction.",
+      "This increases activation of available **muscle nicotinic (Nᴍ) receptors**, which are ligand-gated cation channels.",
+      "Greater end-plate depolarisation supports **neuromuscular transmission and muscle contraction**."
+     ],
+     "refs": [
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 5",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=5"
+      },
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 6",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=6"
+      },
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 12",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=12"
+      },
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 13",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=13"
+      }
+     ]
+    },
+    {
+     "ask": "Contrast pilocarpine with pyridostigmine by stating its mode of action, receptor family and one clinical use.",
+     "points": [
+      "Pilocarpine is a **direct-acting agonist**.",
+      "It activates **muscarinic receptors**.",
+      "One lecture indication is **dry mouth in Sjögren syndrome**."
+     ],
+     "refs": [
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 9",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=9"
+      },
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 10",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=10"
+      },
+      {
+       "label": "Cholinergic Agonists- DEZ · p. 11",
+       "url": "MDP10906/Week%204%20-%20Medical%20Microbiology%20I/Cholinergic%20Agonists-%20DEZ.pdf#page=11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P8",
+   "title": "Chronic inflammation · the tubercle",
+   "subject": "Pathology",
+   "tier": 3,
+   "sio": "LU1 · p. 12 · 5.1–5.4 · Recognise chronic inflammation and describe the morphology of granulomas.",
+   "why": "Older recalls directly compare acute and chronic inflammation. The current notes use tuberculosis to teach the immune granuloma. Keep this as reserve coverage after the recurrent wound questions.",
+   "stem": "A lymph node shows nodules of epithelioid cells surrounded by lymphocytes. Several contain giant cells and a soft, friable, cheese-like centre.",
+   "history": {
+    "2009/10": "Acute versus chronic inflammation and classification of granulomas.",
+    "2010/11": "Compare acute and chronic inflammation."
+   },
+   "parts": [
+    {
+     "ask": "Identify the inflammatory pattern and central necrosis. Give the classic infectious example.",
+     "points": [
+      "**Granulomatous inflammation** is a form of chronic inflammation.",
+      "Central **caseous necrosis** accounts for the cheese-like material.",
+      "**Tuberculosis** is the classic example. Morphology alone does not confirm the organism."
+     ],
+     "refs": [
+      {
+       "label": "Chronic Inflammation 11th Edn · p. 22",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Chronic%20Inflammation_11th%20Edn_26-27.pdf#page=22"
+      },
+      {
+       "label": "Chronic Inflammation 11th Edn · p. 26",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Chronic%20Inflammation_11th%20Edn_26-27.pdf#page=26"
+      },
+      {
+       "label": "Chronic Inflammation 11th Edn · p. 27",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Chronic%20Inflammation_11th%20Edn_26-27.pdf#page=27"
+      },
+      {
+       "label": "Irreversible cell injury notes for student · p. 23",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Irreversible%20cell%20injury%20notes%20for%20student%202025.pdf#page=23"
+      }
+     ]
+    },
+    {
+     "ask": "Explain how an immune granuloma forms and distinguish a foreign body granuloma.",
+     "points": [
+      "**Persistent antigen** activates T lymphocytes, which surround the macrophage collection.",
+      "**Th1 cells release IFN-γ**, stimulating macrophages to become epithelioid cells.",
+      "Some activated macrophages **fuse into multinucleated giant cells**.",
+      "A **foreign body granuloma** forms around material such as a suture too large to ingest, without a specific T-cell response."
+     ],
+     "refs": [
+      {
+       "label": "Chronic Inflammation 11th Edn · p. 23",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Chronic%20Inflammation_11th%20Edn_26-27.pdf#page=23"
+      },
+      {
+       "label": "Chronic Inflammation 11th Edn · p. 26",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Chronic%20Inflammation_11th%20Edn_26-27.pdf#page=26"
+      },
+      {
+       "label": "Chronic Inflammation 11th Edn · p. 27",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Chronic%20Inflammation_11th%20Edn_26-27.pdf#page=27"
+      }
+     ]
+    },
+    {
+     "ask": "Describe the three general features of chronic inflammation. Contrast the predominant cells with those of acute inflammation.",
+     "points": [
+      "**Mononuclear cells** predominate, especially macrophages, lymphocytes and plasma cells. Neutrophils usually predominate in acute inflammation.",
+      "**Tissue destruction** results from the persistent agent or the inflammatory cells themselves.",
+      "Concurrent **attempts at repair** involve angiogenesis and fibrosis."
+     ],
+     "refs": [
+      {
+       "label": "Chronic Inflammation 11th Edn · p. 9",
+       "url": "MDP10906/Week%202%20-%20Pathological%20Processes%20II%20and%20Pharmacology%20II/Chronic%20Inflammation_11th%20Edn_26-27.pdf#page=9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D8",
+   "title": "Biotransformation and renal clearance",
+   "subject": "Pharmacology",
+   "tier": 3,
+   "sio": "Guide p. 20 · PK II 4, 7–8. Describe the outcomes of biotransformation and the processes of renal excretion.",
+   "why": "The older recalls repeatedly ask what metabolism produces. PK II adds the clopidogrel prodrug example and the link between urinary pH and passive reabsorption.",
+   "stem": "A weakly acidic drug is extensively bound to plasma proteins. Its unbound fraction undergoes renal elimination. A second drug, clopidogrel, requires metabolic activation.",
+   "history": {
+    "2014/15": "Explain the outcomes of biotransformation with examples.",
+    "2018/19": "Factors affecting renal excretion and outcomes of biotransformation."
+   },
+   "parts": [
+    {
+     "ask": "List three processes involved in renal excretion.",
+     "points": [
+      "**Glomerular filtration**.",
+      "**Tubular secretion**.",
+      "**Tubular reabsorption**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics II · p. 12",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20II.pdf#page=12"
+      }
+     ]
+    },
+    {
+     "ask": "Explain how extensive protein binding affects glomerular filtration. Predict the effect of more alkaline urine on reabsorption of the weak acid.",
+     "points": [
+      "Only the **unbound fraction** is readily filtered, so extensive binding limits filtration.",
+      "More alkaline urine increases the **ionised fraction** of the weak acid.",
+      "The ionised form crosses membranes poorly, reducing **passive reabsorption** and increasing urinary excretion."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics II · p. 13",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20II.pdf#page=13"
+      },
+      {
+       "label": "Pharmacokinetics II · p. 14",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20II.pdf#page=14"
+      }
+     ]
+    },
+    {
+     "ask": "Give four possible outcomes of biotransformation. Use clopidogrel to illustrate one.",
+     "points": [
+      "An active parent drug may become **inactive**.",
+      "A prodrug such as **clopidogrel** can yield an active metabolite.",
+      "Metabolism may form a **more water-soluble** product, facilitating excretion.",
+      "It can generate a **toxic metabolite**."
+     ],
+     "refs": [
+      {
+       "label": "Pharmacokinetics II · p. 4",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20II.pdf#page=4"
+      },
+      {
+       "label": "Pharmacokinetics II · p. 8",
+       "url": "MDP10906/Week%201%20-%20Pathological%20Processes%20I%20and%20Pharmacology%20I/Pharmacokinetics%20II.pdf#page=8"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mock": [
+  "T1",
+  "M1",
+  "D1",
+  "P2"
+ ],
+ "years": [
+  "2008/09",
+  "2009/10",
+  "2010/11",
+  "2014/15",
+  "2015/16",
+  "2016/17",
+  "2017/18",
+  "2018/19",
+  "2019/20",
+  "2020/21",
+  "2021/22",
+  "2022/23",
+  "2023/24",
+  "2025/26"
+ ],
+ "notes": [
+  "pp. 8–9 · Older MEQs with a recall disclaimer.",
+  "p. 5 · MEQ and short SEQ fragments.",
+  "pp. 10–11 · MEQ and SEQ.",
+  "pp. 8–9 · SEQ.",
+  "pp. 8–11 · Fragmentary written questions and annotations.",
+  "pp. 5–6 · Brief topic list for two SAQs and six SEQs.",
+  "pp. 6–8 · Mostly short prompts.",
+  "pp. 6–7 · SAQ-labelled recall.",
+  "pp. 8–13 · SEQ and SAQ.",
+  "pp. 6–9 · SAQ and SEQ.",
+  "pp. 1–3 · SEQ and SAQ. Internal year confirms the 2021/22 folder.",
+  "pp. 1–4 · SAQ and SEQ. Some incomplete prompts.",
+  "pp. 1–6 · SAQ and SEQ. Counted the PDF once, excluding its Word copy.",
+  "pp. 8–11 · SAQ and SEQ. No 2024/25 end-of-block written recall was available."
+ ],
+ "intro": "**How to read the evidence.** Each row counts distinct end-of-block sittings with a related written task, including older SAQs and MEQs. Rows overlap. A hit can cover just one part of an essay. Senior recalls may omit material or paraphrase the examiner. Quizzes and objective papers are excluded. The latest three available sittings carry most weight in the study order, followed by longer recurrence, current objectives and how well the parts fit a linked case. Tiers are judgements, not probabilities. No 2024/25 written EOB paper was available.",
+ "signals": [
+  {
+   "id": "T1",
+   "task": "Malaria in a clinical case",
+   "cue": "Identify the species from the clues. Keep host role, blood stage and vector separate.",
+   "years": [
+    "2020/21",
+    "2021/22",
+    "2022/23",
+    "2023/24",
+    "2025/26"
+   ]
+  },
+  {
+   "id": "P1",
+   "task": "Benign versus malignant behaviour",
+   "cue": "Compare the same feature on both sides. Add grade versus anatomical stage when asked.",
+   "years": [
+    "2020/21",
+    "2022/23",
+    "2023/24",
+    "2025/26"
+   ]
+  },
+  {
+   "id": "P2",
+   "task": "Acute signs after hand or foot injury",
+   "cue": "Explain each sign with a vascular change or mediator. Three of these recalls specify a rusty nail.",
+   "years": [
+    "2020/21",
+    "2021/22",
+    "2022/23",
+    "2023/24"
+   ]
+  },
+  {
+   "id": "M1",
+   "task": "Gram-positive versus Gram-negative walls",
+   "cue": "Give paired differences. Link penicillin to the cross-linking step.",
+   "years": [
+    "2021/22",
+    "2022/23",
+    "2025/26"
+   ]
+  },
+  {
+   "id": "D2",
+   "task": "Calculation using volume of distribution",
+   "cue": "Rearrange the equation for concentration, apparent volume or loading dose. Check the units.",
+   "years": [
+    "2020/21",
+    "2022/23",
+    "2023/24"
+   ]
+  },
+  {
+   "id": "T2",
+   "task": "Single white thoracic stripe",
+   "cue": "Distinguish species recognition from the more general Aedes habitat question.",
+   "years": [
+    "2023/24",
+    "2025/26"
+   ]
+  },
+  {
+   "id": "M2",
+   "task": "Koch’s postulates",
+   "cue": "Know all four and practise the healthy-carrier exception.",
+   "years": [
+    "2023/24",
+    "2025/26"
+   ]
+  },
+  {
+   "id": "D1",
+   "task": "Salbutamol in an asthma or inhaler question",
+   "cue": "Link the receptor to bronchodilation and explain why local delivery helps.",
+   "years": [
+    "2022/23",
+    "2025/26"
+   ]
+  },
+  {
+   "id": "V1",
+   "task": "Dehydrated infant with diarrhoea",
+   "cue": "Justify the specimen by the shedding route and distinguish antigen from antibody detection.",
+   "years": [
+    "2020/21",
+    "2023/24"
+   ]
+  },
+  {
+   "id": "D4",
+   "task": "Dissociation constant by name",
+   "cue": "Separate receptor occupancy from the concentration for half-maximal effect.",
+   "years": [
+    "2020/21",
+    "2021/22"
+   ]
+  }
+ ]
+};
+const $=s=>document.querySelector(s), main=$('main'), Q=DATA.questions, ids=DATA.mock, mock=ids.map(id=>Q.find(q=>q.id===id)), key='mdp10906-seq-v1'
+const pages=['Dashboard','Recall trends','Question bank','Predicted paper','Rapid recall','Checklist']
+const e=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const rich=x=>e(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replaceAll('\n','<br>')
+const btn=(a,t,v='',c='')=>'<button class="'+c+'" data-a="'+a+'" data-v="'+e(v)+'">'+t+'</button>'
+const h=(top,title,sub='')=>'<div><div class=kicker>'+top+'</div><h1>'+title+'</h1>'+(sub?'<p class=muted>'+sub+'</p>':'')+'</div>'
+const idx=q=>Q.indexOf(q), count=q=>Object.keys(q.history).length
+const badge=q=>'<span class="tag t'+q.tier+'">Tier '+q.tier+'</span>'
+const scope=q=>Array.from(new Set((q.sio.match(/pp?\. [0-9, –]+/)?.[0]||'').match(/\d+/g)||[])).map(n=>'<a target="_blank" rel="noopener" href="MDP10906/Student%20guidebook.pdf#page='+n+'">Guide p. '+n+' ↗</a>').join(' · ')
+const evidence=q=>'<details><summary>Why this topic? · '+count(q)+' related recall year'+(count(q)===1?'':'s')+'</summary><p>'+rich(q.why)+'</p><p><b>Current SIO</b> · '+rich(q.sio)+'</p><p>'+scope(q)+'</p>'+DATA.years.slice().reverse().filter(y=>q.history[y]).map(y=>'<p><b>'+e(y)+'</b> · '+rich(q.history[y])+'</p>').join('')+'</details>'
+const fresh=()=>({text:{},scores:{},stars:{},level:{},exam:null,night:matchMedia('(prefers-color-scheme: dark)').matches,size:100})
+let state=fresh()
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+let page=state.exam?.phase==='running'?3:0, filter={}, rapid=0, detail=null, selectedTopic=null
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));$('#storage').textContent='Saved in this browser'}catch{$('#storage').textContent='Storage unavailable. Keep this page open.'}
+}
+function theme(){
+ document.documentElement.classList.toggle('dark',state.night)
+ document.documentElement.style.fontSize=state.size+'%'
+ $('#theme').textContent=state.night?'Light':'Dark'
+}
+const running=()=>state.exam?.phase==='running'
+const done=q=>state.level[q.id]==='Mastered'
+const attempted=q=>q.parts.some((p,i)=>state.text[q.id+'-'+i]?.trim()||state.scores[q.id+'-'+i]?.some(Boolean))
+const levels=['Unrated','Review again','Mastered']
+const contains=(q,k)=>{let i=['All progress','Unattempted','Attempted','Bookmarked','Review again','Mastered'].indexOf(k);return i<=0||[!attempted(q),attempted(q),state.stars[q.id],state.level[q.id]===levels[1],done(q)][i-1]}
+const ranked=Q.slice().sort((a,b)=>a.tier-b.tier)
+function list(qs,check=false){
+ return qs.map((q,i)=>'<div class=item><span class=num>'+String(i+1).padStart(2,'0')+'</span>'+badge(q)+'<div class=grow><strong>'+(state.stars[q.id]?'★ ':'')+e(q.title)+'</strong><small>'+e(q.subject)+' · '+count(q)+' related recall year'+(count(q)===1?'':'s')+(done(q)?' · ✓ Mastered':state.level[q.id]===levels[1]?' · Review again':attempted(q)?' · Attempted':'')+'</small></div>'+(check?'<div class=buttons>'+btn('rate',e(state.level[q.id]||levels[0])+' ↻',idx(q),'soft')+btn('star',state.stars[q.id]?'★ Saved':'☆ Save',idx(q))+'</div>':'')+btn('open','Study →',idx(q))+'</div>').join('')||'<p>No matches. Try another filter.</p>'
+}
+function art(){
+ const cell=(x,y,r)=>'<g transform="translate('+x+' '+y+') scale('+r/100+')"><circle r="99" fill="#287668" stroke="#d7e9c4" stroke-width="1.4"/><circle r="93" fill="none" stroke="#a9d8bf" stroke-dasharray="1.5 3" stroke-width="5"/>'+Array.from({length:96},(_,i)=>'<circle cx="'+(Math.cos(i*2.4)*Math.sqrt(i)*8.7)+'" cy="'+(Math.sin(i*2.4)*Math.sqrt(i)*8.7)+'" r="'+(i%4+1)+'" fill="#b3e0c1" opacity=".6"/>').join('')+'<path d="M-50 -20C-45 -80 8 -65 28 -44S80 17 40 50 -10 28 -30 35 -70 10 -50 -20Z" stroke="#d9efaf" stroke-width="2" fill="#113e44"/><circle cx="4" cy="-14" r="20" fill="#bbdeb6"/><circle cx="28" cy="20" r="11" fill="#8dd4b8"/></g>'
+ return '<svg class=art aria-hidden="true" viewBox="0 0 300 330">'+cell(150,135,103)+cell(230,290,55)+cell(60,268,40)+cell(285,25,50)+'</svg>'
+}
+function graph(q){
+ if(q.id!=='D4')return ''
+ const curve=k=>Array.from({length:151},(_,i)=>{const x=10**(i/30-2);return (i?'L':'M')+(44+i*2)+' '+(168-144*x/(k+x))}).join(' ')
+ return '<figure style="margin:1em auto;max-width:560px"><svg viewBox="0 0 370 218" style="width:100%" role="img" aria-label="A reaches half response at 2 nM and B at 10 nM. Both approach 100."><g stroke="currentColor" fill="none"><path d="M44 24V168H344"/><path opacity=".4" stroke-dasharray="4 3" d="M44 96 H344 M182 96V168 M224 96V168"/><path stroke="#28998c" stroke-width="3" d="'+curve(2)+'"/><path stroke="#da7a36" stroke-dasharray="6 3" stroke-width="3" d="'+curve(10)+'"/></g><g fill="currentColor" font-size="12"><text x="13" y="28">100</text><text x="21" y="100">50</text><text x="27" y="172">0</text><text x="178" y="185">2</text><text x="216" y="185">10</text><text x="163" y="76">A</text><text x="242" y="95">B</text><text x="44" y="14">Response</text><text x="109" y="207">Concentration (nM, log scale)</text></g></svg></figure>'
+}
+function dashboard(){
+ let n=Q.filter(done).length, next=ranked.filter(q=>!done(q))
+ return '<div class=grid><div class=hero>'+art()+'<div class=kicker>MDP10906 &nbsp; / &nbsp; Paraclinical sciences</div><h1>Block 2 revision</h1><p>'+Q.length+' structured essays with lecture links, ranked for your final revision.</p><div class=row>'+btn('open',next.length?'Study next →':'Revisit the bank →',idx(next[0]||ranked[0]))+btn('nav','Predicted paper',3)+'</div></div><div class=card><div class=kicker>Your progress</div><span class=stats>'+n+' / '+Q.length+'</span> mastered<progress aria-label="Mastered" value="'+n+'" max="'+Q.length+'"></progress><div class=rule>'+Q.filter(attempted).length+' attempted · '+Q.filter(q=>contains(q,levels[1])).length+' to review</div>'+btn('nav','Open checklist →',5,'link')+'</div></div><div class=grid><div class=card><div class=between><h2>Study order</h2>'+btn('nav','All questions →',2,'link')+'</div><p class=muted>Start with Tier 1. Follow with Tier 2, then use Tier 3 for extra coverage. Counts include related tasks. To sit the mock unseen, start it before studying the first four questions.</p>'+list((next.length?next:ranked).slice(0,6))+'</div><div class=stack style="align-content:start"><div class=card><div class=kicker>Exam rehearsal</div><h2>4 SEQs · 60 minutes</h2><p>Allow 15 minutes each. The four predictions are practice choices. The SEQ component contributes 30% of the block grade.</p><p><a target="_blank" rel="noopener" href="MDP10906/Student%20guidebook.pdf#page=25">Assessment ↗</a> · <a target="_blank" rel="noopener" href="MDP10906/Student%20guidebook.pdf#page=46">Timetable ↗</a></p>'+btn('nav','View predicted paper →',3,'soft')+'</div><div class=card><div class=kicker>Short on time?</div><h2>One part at a time</h2><p>Say the answer aloud, then check the scoring points against your slides.</p>'+btn('nav','Rapid recall →',4,'soft')+'</div><div class=card><h2>What came up?</h2><p>Compare ten recurring tasks from the five latest available papers, then explore '+DATA.years.length+' cohorts.</p>'+btn('nav','Explore recalls →',1,'link')+'</div></div></div>'
+}
+function signals(){
+ return '<div class=card><div class=kicker>Recent written questions</div><h2>Recurring tasks and examples</h2><p>These counts use just the five available sittings from 2020/21 to 2025/26. Each row tracks the specific prompt shown. Open a question to compare its model answer with the lecture.</p>'+DATA.signals.map(s=>'<div class=rule><div class=between><b>'+e(s.task)+'</b>'+btn('open',s.years.length+' / 5 · Practise →',idx(Q.find(q=>q.id===s.id)),'soft')+'</div><small>'+s.years.join(' · ')+'</small><p>'+e(s.cue)+'</p></div>').join('')+'</div>'
+}
+function trends(){
+ let topic=selectedTopic!==null?Q[selectedTopic]:null
+ return h('Evidence','Recall trends','Start with specific repeats. In the full table below, tap any topic or dot for the recalled tasks. A dash means no match was found.')+'<div class=card><p>'+rich(DATA.intro)+'</p><details><summary>Coverage by year</summary>'+DATA.years.map((y,i)=>'<p><b>'+e(y)+'</b> · '+rich(DATA.notes[i]||'')+'</p>').join('')+'</details></div>'+signals()+'<div class=card><h2>All years by topic</h2><p>Includes related tasks. Scroll across for later years.</p><div class=scroller><table><thead><tr><th>Topic</th><th>Years</th>'+DATA.years.map(y=>'<th>'+e(y)+'</th>').join('')+'</tr></thead><tbody>'+ranked.slice().sort((a,b)=>count(b)-count(a)).map(q=>'<tr><td>'+btn('topic',e(q.title),idx(q),'link')+'</td><td>'+count(q)+'</td>'+DATA.years.map(y=>q.history[y]?'<td class=hit>'+btn('topic','<span aria-label="'+e(q.title+' '+y)+'">●</span>',idx(q))+'</td>':'<td>–</td>').join('')+'</tr>').join('')+'</tbody></table></div></div><div id="topic">'+(topic?topicCard(topic):'')+'</div>'
+}
+function topicCard(q){return '<div class=card><div class=between><h2>'+e(q.title)+'</h2>'+btn('open','Study →',idx(q))+'</div>'+evidence(q).replace('<details>','<details open>')+'</div>'}
+const verbs=q=>[...new Set(q.parts.flatMap(p=>p.ask.toLowerCase().match(/\b(?:outline|give|discuss|contrast|illustrate|name|differentiate|describe|explain|state|calculate|draw|identify|classify|compare|label|justify|list|define|interpret|predict|distinguish|suggest|specify)\b/g)||[]))].map(v=>v[0].toUpperCase()+v.slice(1))
+const select=(field,title,items,selected=filter[field])=>'<select aria-label="'+e(title)+'" data-f="'+field+'"><option value="">'+e(title)+'</option>'+items.map(v=>'<option '+(selected===v?'selected':'')+'>'+e(v)+'</option>').join('')+'</select>'
+function lectures(q){
+ return q.parts.flatMap(p=>p.refs.map(r=>{
+  if(r.url.startsWith('http'))return r.label.split(' · ')[0]
+  const file=r.url.split(/[?#]/)[0].split('/').pop()
+  try{return decodeURIComponent(file).replace(/\.pdf$/i,'').replaceAll('_',' ')}catch{return file}
+ }))
+}
+function bank(){
+ if(detail!==null)return question(Q[detail])
+ return h('Practice · 10 marks per essay','Question bank','Write an answer, then reveal one part at a time. Each suggested point earns one practice mark. Check the lecture page for context. If your PDF viewer opens at the cover, use the page number on the link.')+'<div class="card row filters"><input aria-label="Search the bank" type=search id=search placeholder="Search facts, SIOs or examples…" value="'+e(filter.search||'')+'">'+select('tier','All tiers',['Tier 1','Tier 2','Tier 3'])+select('subject','All subjects',[...new Set(Q.map(q=>q.subject))])+select('type','All tasks',[...new Set(Q.flatMap(verbs))].sort())+select('year','All related recall years',DATA.years.slice().reverse())+select('lecture','All lectures',[...new Set(Q.flatMap(lectures))].sort())+select('sio','All SIOs',[...new Set(Q.map(q=>q.sio))].sort())+select('progress','All progress',['Unattempted','Attempted','Bookmarked','Review again','Mastered'])+btn('clear','Clear filters')+'</div><div class=card id=results>'+results()+'</div>'
+}
+function results(){
+ let f=filter, qs=ranked.filter(q=>(!f.tier||'Tier '+q.tier===f.tier)&&(!f.subject||q.subject===f.subject)&&(!f.type||verbs(q).includes(f.type))&&(!f.sio||q.sio===f.sio)&&(!f.lecture||lectures(q).includes(f.lecture))&&(!f.year||q.history[f.year])&&contains(q,f.progress)&&(!f.search||f.search.toLowerCase().trim().split(/\s+/).every(t=>JSON.stringify(q).toLowerCase().includes(t))))
+ return '<div class=kicker>'+qs.length+' of '+Q.length+' questions</div>'+list(qs)
+}
+const marks=p=>p.points.length+' mark'+(p.points.length===1?'':'s')
+const source=p=>'<div class="refs rule"><b>Sources ↗</b>'+p.refs.map(r=>'<a href="'+e(r.url)+'" target="_blank" rel="noopener noreferrer">'+e(r.label)+' ↗</a>').join('')+'</div>'
+const partID=(q,i)=>q.id+'-'+i
+const letter=i=>String.fromCharCode(97+i)
+function keyCard(q,i,mode){
+ const p=q.parts[i], k=partID(q,i), checked=mode==='review'?state.exam.scores:state.scores
+ return '<div class=answer><div class=kicker>'+(mode==='rapid'?'Key points':'Model answer · tick each point earned')+'</div>'+p.points.map((t,j)=>mode==='rapid'?'<p>'+rich(t)+'</p>':'<label><input type=checkbox data-score="'+e(k)+'" data-i="'+j+'" '+(checked[k]?.[j]?'checked':'')+'><span>'+rich(t)+'</span></label>').join('')+source(p)+'</div>'
+}
+function parts(q,mode){
+ let store=mode==='study'?state:state.exam
+ return q.parts.map((p,i)=>{
+  let k=partID(q,i)
+  return '<div class=rule><div class=row><label class=grow for="write-'+e(k)+'">'+letter(i)+') '+rich(p.ask)+'</label><small>'+marks(p)+'</small></div>'+(mode==='review'?'<p class="answer" style="white-space:pre-wrap">'+e(store.text[k]||'No written response.')+'</p>':'<textarea id="write-'+e(k)+'" data-text="'+e(k)+'" rows="'+Math.max(3,p.points.length)+'" placeholder="Write your answer here…">'+e(store.text[k]||'')+'</textarea>')+(mode==='exam'?'':mode==='review'?keyCard(q,i,mode):'<details><summary>Reveal answer &amp; marking points</summary>'+keyCard(q,i,mode)+'</details>')+'</div>'
+ }).join('')
+}
+const points=(q,store)=>q.parts.reduce((n,p,i)=>n+(store.scores[partID(q,i)]||[]).filter(Boolean).length,0)
+const total=()=>mock.reduce((n,q)=>n+points(q,state.exam),0)
+function controls(q){
+ return '<div class=buttons>'+btn('star',state.stars[q.id]?'★ Bookmarked':'☆ Bookmark',idx(q),state.stars[q.id]?'active':'')+levels.slice(1).map(s=>btn(s===levels[1]?'again':'master',(state.level[q.id]===s?'✓ ':'')+s,idx(q),state.level[q.id]===s?'active':'')).join('')+'</div>'
+}
+let returnPage=2
+function question(q){
+ return '<div class=between>'+btn('nav','← '+pages[returnPage],returnPage,'link')+'<b id=score>'+points(q,state)+' / 10</b></div><article class=card><div class=row>'+badge(q)+'<span class=muted>'+e(q.subject)+' · 10 marks · 15 minutes</span></div><h2 style="margin-top:1rem">'+e(q.title)+'</h2><p>'+rich(q.stem)+'</p>'+graph(q)+parts(q,'study')+'<div class=rule id=controls>'+controls(q)+'</div>'+evidence(q)+'</article><div class=between>'+btn('nav','All questions',2)+btn('open','Next question →',idx(ranked[(ranked.indexOf(q)+1)%ranked.length]),'primary')+'</div>'
+}
+function checklist(){
+ return h('Progress','Revision checklist','Tap a status to cycle through Unrated, Review again and Mastered. Written attempts and checkmarks are saved on this device.')+'<div class=card><div class=between><h2>'+Q.filter(done).length+' of '+Q.length+' mastered</h2>'+btn('reset','Reset all progress')+'</div><progress aria-label="Mastered" value="'+Q.filter(done).length+'" max="'+Q.length+'"></progress>'+list(ranked,true)+'</div>'
+}
+const deck=ranked.flatMap(q=>q.parts.map((p,i)=>({q,p,i})))
+let rapidFilter='',rapidType=''
+function rapidDeck(){
+ return deck.filter(({q,p})=>(!rapidFilter||q.title===rapidFilter)&&(!rapidType||verbs({parts:[p]}).includes(rapidType)))
+}
+function flash(){
+ const cards=rapidDeck(), item=cards[rapid]
+ let head=h('High-yield facts','Rapid recall','Recall the key terms before opening the answer. Choose a task such as Define or Explain to focus your revision.')+'<div class=row>'+select('rapidTopic','All topics',ranked.map(q=>q.title),rapidFilter)+select('rapidTask','All tasks',[...new Set(Q.flatMap(verbs))].sort(),rapidType)+btn('showAll','Show all')+'</div>'
+ if(!item)return head+'<p>No cards match this task and topic. Choose another combination.</p>'
+ const {q,p,i}=item
+ return head+'<div class=card><div class=between><div class=row>'+badge(q)+'<b>'+e(q.title)+'</b></div><small>Card '+(rapid+1)+' / '+cards.length+'</small></div><div class=rule><p>'+rich(q.stem)+'</p>'+q.parts.slice(0,i).map((r,j)=>'<p class=muted>'+letter(j)+') '+rich(r.ask)+'</p>').join('')+'<h2>'+letter(i)+') '+rich(p.ask)+'</h2><small>'+marks(p)+'</small></div><details><summary>Reveal key points</summary>'+keyCard(q,i,'rapid')+'</details><div class="rule between">'+btn('prevCard','← Previous')+btn('open','Full question',idx(q),'link')+btn('nextCard','Next →','','primary')+'</div></div>'
+}
+const alternatives=()=>'<div class=card><h2>Alternative questions</h2><p class=muted>Use these if a different combination appears. The order follows revision priority.</p>'+list(ranked.filter(q=>!ids.includes(q.id)))+'</div>'
+function paper(){
+ const m=state.exam
+ if(!m)return '<div class=hero>'+art()+'<div class=kicker>Timed mock · 4 SEQs</div><h1>Predicted paper</h1><p>60 minutes · 40 practice marks<br>Allow 15 minutes per question.</p>'+btn('start','Start 60-minute paper →')+'</div><div class=card><h2>Before you start</h2><p>This is a forecast based on incomplete senior recalls and the current syllabus. The question mix, 10 marks per essay and scoring points are practice choices. This paper balances four disciplines. Your written responses stay in this browser. The guidebook does not allocate questions by discipline.</p><p>Use one tab. The timer continues if you close it. During the attempt, other sections are hidden. Submit to reveal the answers, mark your work and check the lecture pages. At zero the attempt closes automatically.</p><details><summary>Preview predicted topics and alternatives</summary>'+mock.map(topicCard).join('')+alternatives()+'</details></div>'
+ const q=mock[m.pos], live=running()
+ return (live?'':'<div class=between><h2>Paper review · <span id=total>'+total()+' / 40</span></h2>'+btn('retry','Reset paper')+'</div><p class=muted>'+(m.expired?'Time expired. ':'')+'Tick the scoring points you earned for each part. Scores are for self-assessment.</p>')+'<div class="between clockbar"><div class=row>'+mock.map((t,i)=>btn('jump',String(i+1)+(t.parts.every((p,j)=>m.text[partID(t,j)]?.trim())?' ✓':''),i,i===m.pos?'selected':'')).join('')+'</div>'+(live?'<span id=timer role=timer></span>'+btn('finish','Submit','','primary'):'<b id=score>'+points(q,m)+' / 10</b>')+'</div><article class=card><div class=kicker>Question '+(m.pos+1)+' / 4 · 10 marks</div>'+(live?'':'<h2>'+e(q.title)+'</h2>')+'<p>'+rich(q.stem)+'</p>'+graph(q)+parts(q,live?'exam':'review')+(live?'':evidence(q))+'</article><div class=between>'+(m.pos?btn('jump','← Previous',m.pos-1):'<span></span>')+(m.pos<3?btn('jump','Next →',m.pos+1,'primary'):live?btn('finish','Submit paper','','primary'):btn('nav','Checklist',5))+'</div>'+(live?'':'<details><summary>More practice</summary>'+alternatives()+'</details>')
+}
+function finish(expired){
+ state.exam.phase='review'
+ state.exam.expired=expired
+ state.exam.pos=0
+ save()
+ render()
+}
+function tick(){
+ if(!running())return
+ const left=Math.ceil((state.exam.end-Date.now())/1000)
+ if(left<=0)return finish(true)
+ const t=$('#timer')
+ if(t){t.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');t.style.color=left<300?'#e76a45':''}
+}
+function render(top=true){
+ $('nav').hidden=running()
+ $('nav').innerHTML=running()?'':pages.map((s,i)=>'<button data-a="nav" data-v="'+i+'" '+(i===page?'aria-current="page"':'')+'>'+s+'</button>').join('')
+ main.innerHTML='<div class=stack>'+[dashboard,trends,bank,paper,flash,checklist][page]()+'</div>'
+ document.title=pages[page]+' · Block 2 SEQ'
+ if(top)scrollTo(0,0)
+ tick()
+}
+document.addEventListener('input',ev=>{
+ const t=ev.target
+ if(t.id==='search'){filter.search=t.value;$('#results').innerHTML=results()}
+ if(t.dataset.text){
+  if(running()&&state.exam.end<=Date.now())return finish(true)
+  const store=running()?state.exam:state
+  store.text[t.dataset.text]=t.value
+  if(running()){
+   const q=mock[store.pos]
+   $('.clockbar .selected').textContent=String(store.pos+1)+(q.parts.every((p,j)=>store.text[partID(q,j)]?.trim())?' ✓':'')
+  }
+  save()
+ }
+})
+document.addEventListener('change',ev=>{
+ const t=ev.target, {f,score,i}=t.dataset
+ if(f==='rapidTopic'||f==='rapidTask'){
+  if(f==='rapidTopic')rapidFilter=t.value
+  else rapidType=t.value
+  rapid=0;render(false)
+ }else if(f){filter[f]=t.value;$('#results').innerHTML=results()}
+ if(score){
+  const review=page===3, store=review?state.exam:state
+  ;(store.scores[score]??=[])[i]=t.checked
+  $('#score').textContent=points(review?mock[store.pos]:Q[detail],store)+' / 10'
+  if(review)$('#total').textContent=total()+' / 40'
+  save()
+ }
+})
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-a]')
+ if(!b)return
+ const a=b.dataset.a,n=Number(b.dataset.v),q=Q[n]
+ if(['theme','larger','smaller'].includes(a)){
+  if(a==='theme')state.night=!state.night
+  else state.size=Math.max(90,Math.min(135,state.size+(a==='larger'?5:-5)))
+  theme();save();return
+ }
+ if(running()&&Date.now()>=state.exam.end)return finish(true)
+ if(a==='nav'){page=n;detail=null}
+ if(a==='open'){if(detail===null)returnPage=page;page=2;detail=n}
+ if(a==='clear')filter={}
+ if(a==='topic'){
+  selectedTopic=n;$('#topic').innerHTML=topicCard(q);$('#topic').scrollIntoView({block:'start'});return
+ }
+ if(['rate','star','again','master'].includes(a)){
+  if(a==='star')state.stars[q.id]=!state.stars[q.id]
+  else{
+   const current=state.level[q.id]||levels[0]
+   const next=a==='rate'?levels[(levels.indexOf(current)+1)%3]:levels[a==='again'?1:2]
+   state.level[q.id]=next===current?levels[0]:next
+  }
+  save()
+  if(page===2)$('#controls').innerHTML=controls(q)
+  else render(false)
+  return
+ }
+ if(a==='showAll'){rapidFilter='';rapidType='';rapid=0}
+ if(a==='nextCard'||a==='prevCard'){
+  let len=rapidDeck().length
+  rapid=(rapid+len+(a==='nextCard'?1:-1))%len
+ }
+ if(a==='reset'){
+  if(!confirm('Clear all saved answers, marks, bookmarks and the timed paper on this device?'))return
+  state={...fresh(),night:state.night,size:state.size}
+ }
+ if(a==='start')state.exam={phase:'running',end:Date.now()+3600000,pos:0,text:{},scores:{}}
+ if(a==='jump')state.exam.pos=n
+ if(a==='finish'){
+  const left=mock.flatMap(q=>q.parts.map((p,i)=>state.exam.text[partID(q,i)]?.trim())).filter(v=>!v).length
+  if(!confirm((left?left+' parts have no written answer. ':'')+'Submit the paper and lock your answers?'))return
+  return finish(Date.now()>=state.exam.end)
+ }
+ if(a==='retry'){
+  if(!confirm('Clear this paper and its score? Your separate question bank answers will stay saved.'))return
+  state.exam=null
+ }
+ save()
+ render()
+})
+theme()
+save()
+render()
+setInterval(tick,500)
+document.addEventListener('visibilitychange',tick)
+</script>
+</body>
+</html>
